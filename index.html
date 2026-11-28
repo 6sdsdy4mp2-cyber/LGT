@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>速遞 運單查詢</title>
+<title>速遞</title>
 <style>
-:root{--bk:#111;--rd:#e4002b;--rd2:#b80022;--bg:#f2f2f2;--ln:#e3e3e3;--mu:#808080;--ok:#12a150}
-*{box-sizing:border-box}
-body{margin:0;font-family:-apple-system,"PingFang HK","Microsoft JhengHei",Arial,sans-serif;background:var(--bg);color:#1a1a1a}
+:root{--bk:#0e0e10;--rd:#e4002b;--rd2:#b80022;--bg:#f4f4f5;--ln:#e4e4e6;--mu:#81818a;--ok:#12a150}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:-apple-system,"PingFang HK","Microsoft JhengHei",Arial,sans-serif;background:var(--bg);color:#18181b}
 @keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 @keyframes slideIn{from{opacity:0;transform:translateX(-22px)}to{opacity:1;transform:none}}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(228,0,43,.55)}100%{box-shadow:0 0 0 12px rgba(228,0,43,0)}}
@@ -16,100 +16,139 @@ body{margin:0;font-family:-apple-system,"PingFang HK","Microsoft JhengHei",Arial
 @keyframes drive{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
 @keyframes road{to{background-position:-24px 0}}
 @keyframes shimmer{to{background-position:-200% 0}}
-.top{background:var(--bk);color:#fff;border-bottom:3px solid var(--rd)}
-.top .in{max-width:560px;margin:0 auto;padding:0 18px;height:58px;display:flex;align-items:center;justify-content:space-between}
+@keyframes pop{0%{transform:scale(.9);opacity:0}60%{transform:scale(1.03)}100%{transform:scale(1);opacity:1}}
+.top{background:var(--bk);color:#fff;border-bottom:3px solid var(--rd);position:sticky;top:0;z-index:5}
+.top .in{max-width:560px;margin:0 auto;padding:0 18px;height:56px;display:flex;align-items:center;justify-content:space-between}
 .brand{display:flex;align-items:center;gap:9px;font-size:19px;font-weight:800;letter-spacing:2px}
 .brand i{width:11px;height:24px;background:var(--rd);transform:skewX(-18deg);display:block}
-#out{background:none;border:1px solid #555;color:#ddd;padding:6px 14px;border-radius:3px;cursor:pointer;transition:.2s}
+#out{background:none;border:1px solid #555;color:#ddd;padding:6px 14px;border-radius:4px;cursor:pointer;transition:.2s}
 #out:hover{background:var(--rd);border-color:var(--rd);color:#fff}
-.hero{background:var(--bk);color:#fff;padding:26px 18px 70px}
-.hero .in{max-width:560px;margin:0 auto;animation:fadeUp .6s both}
-.hero h1{margin:0 0 8px;font-size:28px;letter-spacing:1px}.hero p{margin:0;color:#b5b5b5;font-size:15px}
-.road{height:4px;margin-top:22px;border-radius:2px;background:repeating-linear-gradient(90deg,var(--rd) 0 12px,transparent 12px 24px);animation:road 1s linear infinite;opacity:.9}
-main{max-width:560px;margin:-48px auto 40px;padding:0 16px}
-.card{background:#fff;border-radius:6px;padding:20px;margin-bottom:16px;border-top:3px solid var(--bk);box-shadow:0 4px 18px rgba(0,0,0,.08);animation:fadeUp .5s both;animation-delay:calc(var(--i,0) * 80ms)}
-input{width:100%;padding:15px;margin-bottom:12px;border:1px solid var(--ln);border-radius:4px;font-size:16px;background:#fafafa;outline:0;transition:border-color .2s,box-shadow .2s}
+.road{height:4px;background:repeating-linear-gradient(90deg,var(--rd) 0 12px,transparent 12px 24px);animation:road 1s linear infinite}
+main{max-width:560px;margin:0 auto;padding:18px 16px 110px}
+h1{font-size:24px;margin:6px 0 4px}.sub{color:var(--mu);font-size:15px;margin:0 0 18px}
+.card{background:#fff;border-radius:8px;padding:20px;margin-bottom:16px;box-shadow:0 3px 16px rgba(0,0,0,.07);animation:fadeUp .5s both;animation-delay:calc(var(--i,0) * 80ms)}
+.card.k{border-top:3px solid var(--bk)}
+label{display:block;font-size:13px;color:var(--mu);margin:2px 0 6px;letter-spacing:1px}
+input,select{width:100%;padding:14px;margin-bottom:14px;border:1px solid var(--ln);border-radius:6px;font-size:16px;background:#fafafa;outline:0;font-family:inherit;transition:border-color .2s,box-shadow .2s}
 input:focus{border-color:var(--bk);box-shadow:0 0 0 3px rgba(228,0,43,.14)}
-.main{width:100%;padding:15px;border:0;border-radius:4px;background:var(--rd);color:#fff;font-size:17px;font-weight:700;letter-spacing:2px;cursor:pointer;transition:background .2s,transform .12s}
+select:disabled{color:#18181b;opacity:1;background:#f0f0f1}
+.main{width:100%;padding:15px;border:0;border-radius:6px;background:var(--rd);color:#fff;font-size:17px;font-weight:700;letter-spacing:2px;cursor:pointer;transition:background .2s,transform .12s;font-family:inherit}
 .main:hover{background:var(--rd2)}.main:active{transform:scale(.98)}.main:disabled{opacity:.6}
 .seg{position:relative;display:flex;margin-bottom:18px;border-bottom:1px solid var(--ln)}
-.seg button{flex:1;padding:12px;border:0;background:none;color:var(--mu);font-size:16px;cursor:pointer;transition:color .2s}
-.seg button.on{color:var(--bk);font-weight:700}
+.seg button{flex:1;padding:12px;border:0;background:none;color:var(--mu);font-size:16px;cursor:pointer;font-family:inherit}.seg button.on{color:var(--bk);font-weight:700}
 .seg .bar{position:absolute;bottom:-1px;left:0;width:50%;height:3px;background:var(--rd);transition:transform .3s cubic-bezier(.4,0,.2,1)}
-.err{color:var(--rd);margin-top:10px;font-size:15px}
-.hi{display:flex;justify-content:space-between;align-items:center;padding:14px 0 12px;color:#fff;font-size:15px}
-.tabs{position:relative;display:flex;background:#fff;border-radius:6px;margin-bottom:16px;box-shadow:0 4px 18px rgba(0,0,0,.08)}
-.tabs button{flex:1;position:relative;z-index:1;padding:14px;border:0;background:none;color:var(--mu);font-size:16px;cursor:pointer;transition:color .3s}
-.tabs button.on{color:#fff;font-weight:700}
-.tabs .pill{position:absolute;top:0;bottom:0;left:0;width:50%;background:var(--bk);border-radius:6px;border-bottom:3px solid var(--rd);transition:transform .35s cubic-bezier(.4,0,.2,1)}
-.badge{display:inline-block;min-width:20px;padding:1px 6px;border-radius:10px;background:var(--rd);color:#fff;font-size:12px;margin-left:6px;animation:pulse 1.4s infinite}
+.err{color:var(--rd);margin-top:12px;font-size:15px}
+.hi{display:flex;justify-content:space-between;color:var(--mu);font-size:13px;margin-bottom:8px}
 .no{font-size:19px;font-weight:800;letter-spacing:1px}.mu{color:var(--mu);font-size:14px}
-.row{display:flex;justify-content:space-between;align-items:flex-start}
-.tag{padding:4px 10px;border:1.5px solid var(--rd);color:var(--rd);border-radius:3px;font-size:13px;font-weight:700;white-space:nowrap}
-.tag.done{border-color:var(--ok);color:var(--ok)}
-.stat{font-size:24px;font-weight:800;margin:18px 0 4px}
+.row{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.tags{display:flex;gap:6px}
+.tag{padding:3px 9px;border:1.5px solid var(--bk);color:var(--bk);border-radius:3px;font-size:12px;font-weight:700;white-space:nowrap}
+.tag.r{border-color:var(--rd);color:var(--rd)}.tag.g{border-color:var(--ok);color:var(--ok)}
+.stat{font-size:24px;font-weight:800;margin:16px 0 4px}
 .track{position:relative;height:34px;margin:6px 4px 4px}
 .track .base,.track .fill{position:absolute;left:0;top:22px;height:4px;border-radius:2px}
-.track .base{right:0;background:var(--ln)}
-.track .fill{width:0;background:var(--rd);transition:width 1.3s cubic-bezier(.3,.8,.3,1)}
+.track .base{right:0;background:var(--ln)}.track .fill{width:0;background:var(--rd);transition:width 1.3s cubic-bezier(.3,.8,.3,1)}
 .track .n{position:absolute;top:19px;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:#fff;border:2px solid var(--ln);transition:.4s}
 .track .n.on{border-color:var(--rd);background:var(--rd)}
 .truck{position:absolute;top:-2px;width:30px;height:22px;margin-left:-15px;left:0;transition:left 1.3s cubic-bezier(.3,.8,.3,1);animation:drive .5s infinite}
-.pick{margin-top:16px;padding:18px;border-radius:6px;background:var(--bk);color:#fff;text-align:center;position:relative;overflow:hidden}
+.pick{margin-top:16px;padding:18px;border-radius:8px;background:var(--bk);color:#fff;text-align:center;position:relative;overflow:hidden}
 .pick::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--rd)}
 .pick .t{color:#c8c8c8;font-size:14px}
 .code{display:flex;justify-content:center;gap:8px;margin:12px 0 14px;perspective:400px}
-.code span{width:42px;height:56px;line-height:56px;background:var(--rd);border-radius:4px;font-size:32px;font-weight:800;animation:flip .5s both;animation-delay:calc(var(--d) * 90ms + .3s)}
-.pick .bc{background:#fff;padding:8px 14px;border-radius:4px;height:92px}.pick .bc svg{width:100%;height:100%;animation:reveal .9s .6s both}
+.code span{width:40px;height:54px;line-height:54px;background:var(--rd);border-radius:5px;font-size:30px;font-weight:800;animation:flip .5s both;animation-delay:calc(var(--d) * 90ms + .3s)}
+.codes{letter-spacing:3px;font-weight:800;font-size:20px;margin:8px 0}
+.bc{background:#fff;padding:8px 14px;border-radius:5px;height:92px}.bc svg{width:100%;height:100%;animation:reveal .9s .5s both}
 details{margin-top:14px;border-top:1px solid var(--ln);padding-top:12px}
-summary{color:var(--bk);font-size:15px;cursor:pointer;font-weight:600}
+summary{font-size:15px;cursor:pointer;font-weight:600}
 .tl{margin:14px 0 0;padding:0 0 0 6px;list-style:none}
 .tl li{position:relative;padding:0 0 18px 22px;border-left:2px solid var(--ln);font-size:15px;animation:slideIn .4s both;animation-delay:calc(var(--i) * 60ms)}
 .tl li::before{content:"";position:absolute;left:-7px;top:3px;width:12px;height:12px;border-radius:50%;background:#bbb;border:2px solid #fff}
 .tl li:first-child{font-weight:700}.tl li:first-child::before{background:var(--rd);animation:pulse 1.5s infinite}
-.tl li:last-child{border-color:transparent;padding-bottom:0}
-.tl small{display:block;color:var(--mu);font-weight:400;font-size:13px}
-.note{padding:14px 0 14px 16px;border-bottom:1px solid var(--ln);border-left:3px solid var(--rd);margin-bottom:10px;background:#fafafa;animation:slideIn .4s both;animation-delay:calc(var(--i) * 60ms)}
+.tl li:last-child{border-color:transparent;padding-bottom:0}.tl small{display:block;color:var(--mu);font-weight:400;font-size:13px}
+.note{padding:14px 16px;border-left:3px solid var(--rd);margin-bottom:10px;background:#fff;border-radius:0 6px 6px 0;box-shadow:0 2px 10px rgba(0,0,0,.05);animation:slideIn .4s both;animation-delay:calc(var(--i) * 60ms)}
 .note .mu{margin-bottom:3px}
 .empty{text-align:center;color:var(--mu);padding:34px 0}
-.sk{height:120px;border-radius:6px;background:linear-gradient(90deg,#eee 25%,#f8f8f8 50%,#eee 75%) 0 0/200% 100%;animation:shimmer 1.2s infinite;margin-bottom:16px}
+.ok-card{border-top:3px solid var(--ok);text-align:center;animation:pop .5s}
+.sk{height:120px;border-radius:8px;background:linear-gradient(90deg,#eee 25%,#f8f8f8 50%,#eee 75%) 0 0/200% 100%;animation:shimmer 1.2s infinite;margin-bottom:16px}
+.pg{display:none}.pg.on{display:block;animation:fadeUp .4s both}
+nav.bn{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--ln);z-index:6;padding-bottom:env(safe-area-inset-bottom)}
+nav.bn .in{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);position:relative}
+nav.bn button{position:relative;border:0;background:none;padding:10px 0 9px;color:var(--mu);font-size:12px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;font-family:inherit;transition:color .25s}
+nav.bn button svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s}
+nav.bn button.on{color:var(--rd);font-weight:700}nav.bn button.on svg{transform:translateY(-2px) scale(1.12)}
+nav.bn .ind{position:absolute;top:0;left:0;width:25%;height:3px;background:var(--rd);transition:transform .35s cubic-bezier(.4,0,.2,1)}
+.badge{position:absolute;top:5px;left:calc(50% + 6px);min-width:18px;padding:1px 5px;border-radius:9px;background:var(--rd);color:#fff;font-size:11px;animation:pulse 1.4s infinite}
 .hide{display:none!important}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<div class="top"><div class="in"><div class="brand"><i></i>速遞</div><button id="out" class="hide">登出</button></div></div>
-<div class="hero"><div class="in"><h1>運單查詢</h1><p>登入後即時查看包裹位置，到達自提點時會收到取件碼</p><div class="road"></div></div></div>
+<div class="top"><div class="in"><div class="brand"><i></i>速遞</div><button id="out" class="hide">登出</button></div><div class="road"></div></div>
 <main>
   <div id="auth">
-    <div class="card">
+    <h1>歡迎使用速遞</h1><p class="sub">登入後即可寄快遞、查看運單與通知</p>
+    <div class="card k">
       <div class="seg"><button id="tl" class="on">登入</button><button id="tr">註冊</button><span class="bar" id="sbar"></span></div>
       <input id="phone" placeholder="會員電話" inputmode="tel" autocomplete="username">
       <input id="name" class="hide" placeholder="姓名" autocomplete="name">
       <input id="pw" type="password" placeholder="密碼（最少 6 個字元）" autocomplete="current-password">
-      <button class="main" id="go">登入</button>
-      <div class="err" id="err"></div>
+      <button class="main" id="go">登入</button><div class="err" id="err"></div>
     </div>
   </div>
 
   <div id="app" class="hide">
-    <div class="hi"><span id="hello"></span><span class="mu" id="sync" style="color:#9a9a9a"></span></div>
-    <div class="tabs"><span class="pill" id="pill"></span><button id="ta" class="on">運單</button><button id="tn">通知<span class="badge hide" id="bd"></span></button></div>
-    <div id="orders"><div class="sk"></div><div class="sk"></div></div>
-    <div id="notes" class="hide"></div>
+    <div class="hi"><span id="hello"></span><span id="sync"></span></div>
+
+    <section class="pg on" id="pg0"><h1>我的運單</h1><p class="sub">包括你寄出和收到的包裹</p>
+      <div id="orders"><div class="sk"></div><div class="sk"></div></div></section>
+
+    <section class="pg" id="pg1"><h1>寄快遞</h1><p class="sub">寄往自提點，收件人到店憑取件碼領取</p>
+      <div class="card k" id="shipform">
+        <label>寄送自提點</label><select id="dest" disabled></select>
+        <label>收貨人姓名</label><input id="rname" placeholder="例如：陳大文" autocomplete="off">
+        <label>收貨人電話</label><input id="rphone" placeholder="收件人手機號碼" inputmode="tel" autocomplete="off">
+        <label>備註（可留空）</label><input id="snote" placeholder="例如：易碎品" autocomplete="off">
+        <button class="main" id="shipbtn">確認寄件並產生一維碼</button><div class="err" id="sherr"></div>
+      </div>
+      <div class="card ok-card hide" id="shipok">
+        <div class="no" id="okcode"></div><div class="mu" style="margin:6px 0 12px">請把此一維碼帶到自提點，櫃枱掃描後會產生運單</div>
+        <div class="bc" id="okbar"></div>
+        <button class="main" id="again" style="margin-top:16px;background:var(--bk)">再寄一件</button>
+      </div>
+      <h2 style="font-size:16px;margin:22px 0 10px">我的寄件申請</h2><div id="ships"></div></section>
+
+    <section class="pg" id="pg2"><h1>查詢運單</h1><p class="sub">查詢他人的運單，需輸入運單號及寄件人或收件人的電話後四位</p>
+      <div class="card k">
+        <label>運單號</label><input id="qno" placeholder="例如：HK261128AB12" autocapitalize="characters" autocomplete="off">
+        <label>寄件人或收件人電話後四位</label><input id="q4" placeholder="4 位數字" inputmode="numeric" maxlength="4" autocomplete="off">
+        <button class="main" id="qgo">查詢</button><div class="err" id="qerr"></div>
+      </div><div id="qres"></div></section>
+
+    <section class="pg" id="pg3"><h1>通知</h1><p class="sub">運單的最新消息</p><div id="notes"></div></section>
   </div>
 </main>
+
+<nav class="bn hide" id="bn"><div class="in"><span class="ind" id="ind"></span>
+  <button class="on" data-p="0"><svg viewBox="0 0 24 24"><path d="M21 8l-9-5-9 5 9 5 9-5zM3 8v8l9 5 9-5V8M12 13v8"/></svg>運單</button>
+  <button data-p="1"><svg viewBox="0 0 24 24"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>寄快遞</button>
+  <button data-p="2"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></svg>查詢</button>
+  <button data-p="3"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg>通知<span class="badge hide" id="bd"></span></button>
+</div></nav>
+
 <script>
 const API = "https://script.google.com/macros/s/AKfycbxpTB3VmiJ0_u-Fwaj0lZpfSSgDJ2imilbVxAShGFvlySp8i2WEBuJ5U4hGUqc5_52X/exec";
 const $ = id => document.getElementById(id);
 const TRUCK = '<svg viewBox="0 0 30 22"><rect x="1" y="3" width="18" height="13" rx="2" fill="#111"/><path d="M19 7h6l4 5v4H19z" fill="#e4002b"/><circle cx="8" cy="18" r="3" fill="#fff" stroke="#111" stroke-width="2"/><circle cx="23" cy="18" r="3" fill="#fff" stroke="#111" stroke-width="2"/></svg>';
-let mode = "login", token = "", timer, view = "a", seen = 0, lastN = 0, last = "";
+let mode = "login", token = "", timer, pg = 0, seen = 0, lastN = 0, last = "";
 try{ token = localStorage.getItem("tk") || ""; seen = +localStorage.getItem("seen") || 0; }catch(e){}
 
 async function post(a, body){
-  const r = await fetch(API, {method:"POST", headers:{"Content-Type":"text/plain"}, body:JSON.stringify({...body, a})});
+  const r = await fetch(API, {method:"POST", headers:{"Content-Type":"text/plain"}, body:JSON.stringify({...body, a, token})});
   return r.json();
 }
+function el(tag, cls, txt){ const e = document.createElement(tag); if(cls) e.className = cls; if(txt !== undefined) e.textContent = txt; return e; }
+
+/* 登入註冊 */
 function setMode(m){
   mode = m; $("tl").classList.toggle("on", m === "login"); $("tr").classList.toggle("on", m === "reg");
   $("sbar").style.transform = m === "login" ? "none" : "translateX(100%)";
@@ -132,53 +171,65 @@ $("pw").onkeydown = e => { if(e.key === "Enter") $("go").click(); };
 $("out").onclick = logout;
 function logout(){
   token = ""; last = ""; try{ localStorage.removeItem("tk"); }catch(e){}
-  clearInterval(timer); $("app").classList.add("hide"); $("out").classList.add("hide"); $("auth").classList.remove("hide");
+  clearInterval(timer); ["app", "bn", "out"].forEach(i => $(i).classList.add("hide")); $("auth").classList.remove("hide");
 }
-function tab(v){
-  view = v; $("ta").classList.toggle("on", v === "a"); $("tn").classList.toggle("on", v === "n");
-  $("pill").style.transform = v === "a" ? "none" : "translateX(100%)";
-  $("orders").classList.toggle("hide", v !== "a"); $("notes").classList.toggle("hide", v !== "n");
-  if(v === "n"){ seen = lastN; try{ localStorage.setItem("seen", seen); }catch(e){} badge(); }
-}
-$("ta").onclick = () => tab("a"); $("tn").onclick = () => tab("n");
-function badge(){ const n = Math.max(0, lastN - seen); $("bd").textContent = n; $("bd").classList.toggle("hide", !n || view === "n"); }
 
+/* 底部導覽 */
+function go(n){
+  pg = n;
+  document.querySelectorAll(".pg").forEach((p, i) => p.classList.toggle("on", i === n));
+  document.querySelectorAll("#bn button").forEach((b, i) => b.classList.toggle("on", i === n));
+  $("ind").style.transform = "translateX(" + n * 100 + "%)";
+  if(n === 3){ seen = lastN; try{ localStorage.setItem("seen", seen); }catch(e){} }
+  badge(); window.scrollTo({top:0});
+}
+document.querySelectorAll("#bn button").forEach(b => b.onclick = () => go(+b.dataset.p));
+function badge(){ const n = Math.max(0, lastN - seen); $("bd").textContent = n; $("bd").classList.toggle("hide", !n || pg === 3); }
+
+/* 資料更新 */
 async function refresh(){
   if(!token) return;
-  $("auth").classList.add("hide"); $("app").classList.remove("hide"); $("out").classList.remove("hide");
+  ["auth"].forEach(i => $(i).classList.add("hide")); ["app", "bn", "out"].forEach(i => $(i).classList.remove("hide"));
   try{
-    const d = await post("my", {token});
+    const d = await post("my", {});
     if(d.error){ if(d.relogin) logout(); return; }
     $("sync").textContent = "更新於 " + new Date().toLocaleTimeString("zh-HK", {hour12:false});
-    const j = JSON.stringify(d); if(j !== last){ last = j; show(d); }      // 有變化才重繪，動畫只在有新資料時出現
+    const j = JSON.stringify(d); if(j !== last){ last = j; show(d); }
     clearInterval(timer); timer = setInterval(refresh, 10000);
   }catch(e){}
 }
-function el(tag, cls, txt){ const e = document.createElement(tag); if(cls) e.className = cls; if(txt !== undefined) e.textContent = txt; return e; }
-
 function show(d){
-  $("hello").textContent = d.name + "　您好";
-  lastN = d.notices.length; if(view === "n") seen = lastN; badge();
+  $("hello").textContent = d.name + "　" + d.phone;
+  $("dest").innerHTML = ""; $("dest").add(new Option(d.point, d.point));
+  lastN = d.notices.length; if(pg === 3) seen = lastN; badge();
   const nb = $("notes"); nb.textContent = "";
   if(!d.notices.length) nb.appendChild(el("div", "card empty", "暫時沒有通知"));
   d.notices.forEach((n, i) => { const x = el("div", "note"); x.style.setProperty("--i", i); x.append(el("div", "mu", n.time), el("div", "", n.text)); nb.appendChild(x); });
   const ob = $("orders"); ob.textContent = "";
   if(!d.orders.length) ob.appendChild(el("div", "card empty", "暫時沒有運單"));
   d.orders.forEach((o, i) => ob.appendChild(card(o, d.steps, i)));
+  const sb = $("ships"); sb.textContent = "";
+  if(!d.ships.length) sb.appendChild(el("div", "card empty", "還沒有寄件申請"));
+  d.ships.forEach((s, i) => sb.appendChild(shipCard(s, i)));
 }
-function card(o, steps, idx){
-  const c = el("div", "card"), n = steps.length, i = steps.indexOf(o.status), done = i === n - 1, pct = i / (n - 1) * 100;
+
+/* 運單卡片 */
+function card(o, steps, idx, search){
+  const c = el("div", "card k"), n = steps.length, i = steps.indexOf(o.status), done = i === n - 1, pct = i / (n - 1) * 100;
   c.style.setProperty("--i", idx);
-  const r = el("div", "row"), l = el("div"); l.append(el("div", "no", o.no), el("div", "mu", "自提點　" + o.point));
-  r.append(l, el("div", "tag" + (done ? " done" : ""), done ? "已完成" : "進行中")); c.appendChild(r);
-  c.appendChild(el("div", "stat", o.status));
+  const r = el("div", "row"), l = el("div"), tg = el("div", "tags");
+  l.append(el("div", "no", o.no), el("div", "mu", (o.sname ? "寄 " + o.sname + "　" : "") + "收 " + o.name + "　" + o.point));
+  if(search) tg.appendChild(el("span", "tag", "查詢結果"));
+  else{ if(o.isSend) tg.appendChild(el("span", "tag", "寄件")); if(o.isRecv) tg.appendChild(el("span", "tag r", "收件")); }
+  if(done) tg.appendChild(el("span", "tag g", "已完成"));
+  r.append(l, tg); c.appendChild(r); c.appendChild(el("div", "stat", o.status));
   const tr = el("div", "track"), fill = el("div", "fill"), tk = el("div", "truck"); tk.innerHTML = TRUCK;
   tr.append(el("div", "base"), fill);
   steps.forEach((s, k) => { const d = el("div", "n" + (k <= i ? " on" : "")); d.style.left = (k / (n - 1) * 100) + "%"; tr.appendChild(d); });
   tr.appendChild(tk); c.appendChild(tr);
-  requestAnimationFrame(() => requestAnimationFrame(() => { fill.style.width = pct + "%"; tk.style.left = pct + "%"; }));   // 貨車開行動畫
+  requestAnimationFrame(() => requestAnimationFrame(() => { fill.style.width = pct + "%"; tk.style.left = pct + "%"; }));
   if(o.code){
-    const p = el("div", "pick"); p.appendChild(el("div", "t", "到店請出示取件碼或一維碼"));
+    const p = el("div", "pick"); p.appendChild(el("div", "t", "到自提點請出示取件碼，櫃枱掃描一維碼即可"));
     const cd = el("div", "code"); o.code.split("").forEach((ch, k) => { const s = el("span", "", ch); s.style.setProperty("--d", k); cd.appendChild(s); });
     const b = el("div", "bc"); b.innerHTML = o.svg;      // svg 由後台產生
     p.append(cd, b); c.appendChild(p);
@@ -188,6 +239,41 @@ function card(o, steps, idx){
   dt.appendChild(ul); c.appendChild(dt);
   return c;
 }
+
+/* 寄快遞 */
+function shipCard(s, i){
+  const c = el("div", "card k"), r = el("div", "row"), l = el("div"), pend = s.status === "待交寄";
+  c.style.setProperty("--i", i);
+  l.append(el("div", "no", s.code), el("div", "mu", "收貨人 " + s.rname + "　" + s.rphone + (s.note ? "　" + s.note : "")), el("div", "mu", s.time));
+  r.append(l, el("span", "tag " + (pend ? "r" : "g"), pend ? "待交寄" : "已收件")); c.appendChild(r);
+  if(pend){ const b = el("div", "bc"); b.style.marginTop = "12px"; b.innerHTML = s.svg; c.appendChild(b); c.appendChild(el("div", "mu", "帶到自提點，由櫃枱掃描")); }
+  else c.appendChild(el("div", "mu", "運單號 " + s.orderNo));
+  return c;
+}
+$("shipbtn").onclick = async () => {
+  $("sherr").textContent = ""; $("shipbtn").disabled = true;
+  try{
+    const d = await post("ship", {rname:$("rname").value.trim(), rphone:$("rphone").value.trim(), note:$("snote").value.trim()});
+    if(d.error){ if(d.relogin) return logout(); $("sherr").textContent = d.error; return; }
+    $("shipform").classList.add("hide"); $("shipok").classList.remove("hide");
+    $("okcode").textContent = d.code; $("okbar").innerHTML = d.svg;
+    ["rname", "rphone", "snote"].forEach(i => $(i).value = ""); last = ""; refresh();
+  }catch(e){ $("sherr").textContent = "連線失敗，請稍後再試"; }
+  finally{ $("shipbtn").disabled = false; }
+};
+$("again").onclick = () => { $("shipok").classList.add("hide"); $("shipform").classList.remove("hide"); };
+
+/* 查詢他人運單 */
+$("qgo").onclick = async () => {
+  $("qerr").textContent = ""; $("qres").textContent = ""; $("qgo").disabled = true;
+  try{
+    const d = await post("search", {no:$("qno").value.trim(), last4:$("q4").value.trim()});
+    if(d.error){ if(d.relogin) return logout(); $("qerr").textContent = d.error; return; }
+    $("qres").appendChild(card(d.order, d.steps, 0, true));
+  }catch(e){ $("qerr").textContent = "連線失敗，請稍後再試"; }
+  finally{ $("qgo").disabled = false; }
+};
+$("q4").onkeydown = e => { if(e.key === "Enter") $("qgo").click(); };
 refresh();
 </script>
 </body>
