@@ -41,7 +41,7 @@ input:focus{border-color:var(--bk);box-shadow:0 0 0 3px rgba(20,20,22,.08)}
 .hi{display:flex;justify-content:space-between;color:var(--mu);font-size:13px;margin-bottom:6px}
 .no{font-size:18px;font-weight:400;letter-spacing:1px}.mu{color:var(--mu);font-size:13px;line-height:1.6}
 .row{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
-.tags{display:flex;gap:5px}
+.tags{display:flex;gap:5px;flex-wrap:wrap;align-items:center}
 .tag{padding:2px 8px;border:1px solid var(--bk);color:var(--bk);border-radius:999px;font-size:12px;font-weight:400;white-space:nowrap}
 .tag.r{border-color:var(--rd);color:var(--rd)}.tag.g{border-color:var(--ok);color:var(--ok)}
 .stat{font-size:20px;font-weight:400;margin:14px 0 2px}
@@ -77,6 +77,10 @@ nav.bn button{position:relative;border:0;background:none;padding:9px 0 8px;color
 nav.bn button svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 nav.bn button.on{color:var(--rd);font-weight:400;border-color:var(--rd)}
 .badge{position:absolute;top:4px;left:calc(50% + 6px);min-width:17px;padding:0 5px;border-radius:9px;background:var(--rd);color:#fff;font-size:11px;line-height:17px}
+select{width:100%;padding:12px;margin-bottom:13px;border:1px solid #cfcfd4;border-radius:10px;font-size:16px;background:#fff;font-family:inherit;outline:0}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:13px}
+.chip{padding:8px 16px;border:1px solid #cfcfd4;border-radius:999px;background:#fff;cursor:pointer;font-size:14px;color:#444}
+.chip.on{background:var(--bk);border-color:var(--bk);color:#fff}
 .hide{display:none!important}
 </style>
 </head>
@@ -113,6 +117,15 @@ nav.bn button.on{color:var(--rd);font-weight:400;border-color:var(--rd)}
 
     <section class="pg" id="pg1"><h1>寄快遞</h1><p class="sub">包裹寄往自提點，收件人到店憑取件碼領取</p>
       <div class="card" id="shipform">
+        <label>服務類型</label>
+        <div class="seg" id="svcseg"><button class="on" data-s="標準">標準寄件</button><button data-s="商業運輸">商業運輸</button></div>
+        <div id="biz" class="hide">
+          <label>貨物類別</label><select id="cat"></select>
+          <label>備註選項</label>
+          <div class="chips" id="chips"><button type="button" class="chip" data-f="valuable">貴重物品</button><button type="button" class="chip" data-f="exclusive">專屬運輸</button></div>
+          <div id="valw" class="hide"><label>申報價值（港幣）</label><input id="val" inputmode="decimal" placeholder="例如：12800" autocomplete="off"></div>
+          <div class="mu" id="bnote" style="margin:-4px 0 14px"></div>
+        </div>
         <label>收貨人姓名</label><input id="rname" placeholder="例如：陳大文" autocomplete="off">
         <label>收貨人電話</label><input id="rphone" placeholder="收件人手機號碼" inputmode="tel" autocomplete="off">
         <label>備註（可留空）</label><input id="snote" placeholder="例如：易碎品" autocomplete="off">
@@ -229,11 +242,14 @@ function card(o, steps, search){
   l.append(el("div", "no", o.no), el("div", "mu", (o.sname ? "寄 " + o.sname + "　" : "") + "收 " + o.name + "　" + o.point));
   if(search) tg.appendChild(el("span", "tag", "查詢結果"));
   else{ if(o.isSend) tg.appendChild(el("span", "tag", "寄件")); if(o.isRecv) tg.appendChild(el("span", "tag r", "收件")); }
-  r.append(l, tg); c.appendChild(r); c.appendChild(el("div", "stat", o.status));
+  r.append(l, tg); c.appendChild(r);
+  if(o.svc === "商業運輸"){ const k = el("div", "tags"); k.style.margin = "8px 0 0"; bizTags(o, k); if(o.cat) k.appendChild(el("span", "mu", o.cat + (o.valuable && o.value ? "　申報 HK$ " + o.value : ""))); c.appendChild(k); }
+  c.appendChild(el("div", "stat", o.status));
   const sp = el("div", "stp"); steps.forEach((s, k) => sp.appendChild(el("div", k < i ? "d" : k === i ? "d c" : "", SHORT[k] || s)));
   c.appendChild(sp);
   if(o.code){
     const p = el("div", "pick"); p.appendChild(el("div", "t", "到自提點請出示取件碼，櫃枱掃描一維碼即可"));
+    if(o.premium) p.appendChild(el("div", "t", "此貨物為貴重／專屬運輸，取件時櫃枱會核對你的電話後四位"));
     const cd = el("div", "code"); o.code.split("").forEach(ch => cd.appendChild(el("span", "", ch)));
     const b = el("div", "bc"); b.innerHTML = o.svg;      // svg 由後台產生
     p.append(cd, b); c.appendChild(p);
@@ -244,10 +260,32 @@ function card(o, steps, search){
   return c;
 }
 
+/* 商業運輸選項 */
+const CATS = ["Apple 產品", "其他電子產品", "珠寶首飾", "文件證件", "其他貴重物品"];
+let svc = "標準", fl = {valuable:false, exclusive:false};
+CATS.forEach(x => $("cat").add(new Option(x, x)));
+function paintBiz(){
+  document.querySelectorAll("#svcseg button").forEach(b => b.classList.toggle("on", b.dataset.s === svc));
+  $("biz").classList.toggle("hide", svc !== "商業運輸");
+  document.querySelectorAll("#chips .chip").forEach(b => b.classList.toggle("on", fl[b.dataset.f]));
+  $("valw").classList.toggle("hide", !fl.valuable);
+  $("bnote").textContent = fl.valuable || fl.exclusive ? "貴重物品或專屬運輸：櫃枱會特別標示並單獨處理，收件人取件時須核對電話後四位。" : "";
+}
+document.querySelectorAll("#svcseg button").forEach(b => b.onclick = () => { svc = b.dataset.s; paintBiz(); });
+document.querySelectorAll("#chips .chip").forEach(b => b.onclick = () => { fl[b.dataset.f] = !fl[b.dataset.f]; paintBiz(); });
+function bizOpt(){ return svc === "商業運輸" ? {svc, cat:$("cat").value, valuable:fl.valuable, exclusive:fl.exclusive, value:$("val").value.trim()} : {svc:"標準"}; }
+function resetBiz(){ svc = "標準"; fl = {valuable:false, exclusive:false}; $("val").value = ""; $("cat").selectedIndex = 0; paintBiz(); }
+function bizTags(o, box){
+  if(o.svc === "商業運輸") box.appendChild(el("span", "tag", "商業運輸"));
+  if(o.exclusive) box.appendChild(el("span", "tag r", "專屬運輸"));
+  if(o.valuable) box.appendChild(el("span", "tag r", "貴重物品"));
+}
+
 /* 寄快遞 */
 function shipCard(s){
   const c = el("div", "card"), r = el("div", "row"), l = el("div"), pend = s.status === "待交寄";
   l.append(el("div", "no", s.code), el("div", "mu", "收貨人 " + s.rname + "　" + s.rphone + (s.note ? "　" + s.note : "")), el("div", "mu", s.time));
+  if(s.svc === "商業運輸"){ const k = el("div", "tags"); k.style.marginTop = "6px"; bizTags(s, k); l.append(k, el("div", "mu", s.cat + (s.valuable ? "　申報 HK$ " + s.value : ""))); }
   r.append(l, el("span", "tag " + (pend ? "r" : "g"), pend ? "待交寄" : "已收件")); c.appendChild(r);
   if(pend){ const b = el("div", "bc"); b.style.marginTop = "12px"; b.innerHTML = s.svg; c.append(b, el("div", "mu", "帶到自提點，由櫃枱掃描")); }
   else c.appendChild(el("div", "mu", "運單號 " + s.orderNo));
@@ -256,11 +294,11 @@ function shipCard(s){
 $("shipbtn").onclick = async () => {
   $("sherr").textContent = ""; $("shipbtn").disabled = true;
   try{
-    const d = await post("ship", {rname:$("rname").value.trim(), rphone:$("rphone").value.trim(), note:$("snote").value.trim()});
+    const d = await post("ship", {rname:$("rname").value.trim(), rphone:$("rphone").value.trim(), note:$("snote").value.trim(), opt:bizOpt()});
     if(d.error){ if(d.relogin) return logout(); $("sherr").textContent = d.error; return; }
     $("shipform").classList.add("hide"); $("shipok").classList.remove("hide");
     $("okcode").textContent = d.code; $("okbar").innerHTML = d.svg;
-    ["rname", "rphone", "snote"].forEach(i => $(i).value = ""); last = ""; refresh();
+    ["rname", "rphone", "snote"].forEach(i => $(i).value = ""); resetBiz(); last = ""; refresh();
   }catch(e){ $("sherr").textContent = "連線失敗，請稍後再試"; }
   finally{ $("shipbtn").disabled = false; }
 };
