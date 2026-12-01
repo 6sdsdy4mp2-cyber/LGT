@@ -14,6 +14,7 @@
   --blue:#1677FF; --blue-d:#0E5AD6; --blue-l:#E8F1FF;
   --bg:#F3F5F9; --card:#fff; --ink:#1F2329; --mute:#8A8F99; --line:#E8EBF0;
   --ok:#00A870; --bad:#E5484D;
+  --blue-dd:#083a96; --hd1:#1677FF; --hd2:#2F86FF;
   --st:env(safe-area-inset-top,0px); --sb:env(safe-area-inset-bottom,0px);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -143,7 +144,7 @@ label{display:block;font-size:13px;color:var(--mute);margin:14px 0 6px}
 .topbar .back{width:44px;height:44px;display:grid;place-items:center}
 .topbar .back svg{width:24px;height:24px}
 .topbar .ph{width:44px}
-.page-pay{background:linear-gradient(180deg,#1677FF 0%,#0B4FC9 62%,#083a96 100%);color:#fff}
+.page-pay{background:linear-gradient(180deg,var(--hd1) 0%,var(--blue-d) 62%,var(--blue-dd) 100%);color:#fff}
 .page-topup{background:linear-gradient(180deg,#141a52 0%,#4d2a86 46%,#d8467c 84%,#ff9f5a 100%);color:#fff}
 .page-pay .back,.page-topup .back{color:#fff}
 .lock-head{text-align:center;padding:26px 24px 0}
@@ -263,7 +264,7 @@ label{display:block;font-size:13px;color:var(--mute);margin:14px 0 6px}
 
 /* 登入 */
 .au{padding:calc(var(--st) + 52px) 28px 28px;background:#fff;min-height:100%}
-.au-logo{width:72px;height:72px;border-radius:22px;background:linear-gradient(135deg,#3A8DFF,#1677FF);color:#fff;display:grid;place-items:center;font-size:40px;font-weight:800;margin:0 auto;box-shadow:0 8px 20px rgba(22,119,255,.3)}
+.au-logo{width:72px;height:72px;border-radius:22px;background:linear-gradient(135deg,var(--hd2),var(--blue));color:#fff;display:grid;place-items:center;font-size:40px;font-weight:800;margin:0 auto;box-shadow:0 8px 20px rgba(22,119,255,.3)}
 .au h1{margin:16px 0 0;text-align:center;font-size:26px}
 .au-sub{text-align:center;color:var(--mute);margin:4px 0 26px;font-size:14px}
 .au-tabs{display:flex;gap:26px;margin-bottom:4px}
@@ -277,7 +278,7 @@ label{display:block;font-size:13px;color:var(--mute);margin:14px 0 6px}
 .au .btn{margin-top:24px}
 
 /* 首頁 */
-.hd{background:linear-gradient(180deg,#1677FF 0%,#2F86FF 100%);padding:calc(var(--st) + 10px) 16px 46px;color:#fff}
+.hd{background:linear-gradient(180deg,var(--hd1) 0%,var(--hd2) 100%);padding:calc(var(--st) + 10px) 16px 46px;color:#fff}
 .hd-top{display:flex;align-items:center;justify-content:space-between;height:44px}
 .hd-user{display:flex;align-items:center;gap:10px;font-size:16px;font-weight:600;max-width:72%}
 .hd-av{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.25);display:grid;place-items:center;font-weight:700;flex:none}
@@ -328,7 +329,7 @@ label{display:block;font-size:13px;color:var(--mute);margin:14px 0 6px}
 .tb button.on{color:var(--blue)}
 .tb svg{width:24px;height:24px}
 .tb .mid{position:relative}
-.tb .fab{position:absolute;top:-20px;width:54px;height:54px;border-radius:50%;background:linear-gradient(180deg,#3A8DFF,#1677FF);display:grid;place-items:center;color:#fff;
+.tb .fab{position:absolute;top:-20px;width:54px;height:54px;border-radius:50%;background:linear-gradient(180deg,var(--hd2),var(--blue));display:grid;place-items:center;color:#fff;
   box-shadow:0 4px 14px rgba(22,119,255,.4);border:3px solid #fff}
 .tb .fab svg{width:26px;height:26px}
 .tb .mid span:last-child{margin-top:34px;color:var(--blue);font-weight:600}
@@ -342,7 +343,7 @@ label{display:block;font-size:13px;color:var(--mute);margin:14px 0 6px}
 .bsum b{color:var(--ink);font-size:16px;margin-left:6px;font-variant-numeric:tabular-nums}
 
 /* 我的 */
-.me-hd{background:linear-gradient(180deg,#1677FF,#2F86FF);color:#fff;padding:calc(var(--st) + 26px) 18px 56px;display:flex;align-items:center;gap:14px}
+.me-hd{background:linear-gradient(180deg,var(--hd1),var(--hd2));color:#fff;padding:calc(var(--st) + 26px) 18px 56px;display:flex;align-items:center;gap:14px}
 .me-hd .avatar{width:60px;height:60px;font-size:26px;background:rgba(255,255,255,.25)}
 .me-hd b{display:block;font-size:20px}
 .me-hd small{opacity:.88;font-size:13px}
@@ -366,6 +367,76 @@ label{display:block;font-size:13px;color:var(--mute);margin:14px 0 6px}
 .ok-top .amt{font-size:42px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
 .ok-page .ok-card{margin:18px 16px 0;padding:0 2px;box-shadow:none;border-radius:0;border-top:1px solid var(--line);background:#fff}
 .ok-page .btn{margin:28px 16px 0;width:calc(100% - 32px)}
+
+/* ═════════ v4:免密 / 抵扣 / 聯絡人 / 收款碼 / 掃一掃 / 主題 ═════════ */
+.asset2{position:relative;margin:-30px 12px 0;background:#fff;border-radius:12px;padding:14px 16px 4px;box-shadow:0 2px 12px rgba(31,35,41,.06)}
+.a-top{display:flex;align-items:center;justify-content:space-between}
+.asset2 .lbl{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mute)}
+.asset2 .eye{width:20px;height:20px;color:var(--mute)}
+.asset2 .val{margin-top:2px;font-size:30px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.3px}
+.asset2 .val small{font-size:14px;font-weight:600;margin-right:4px;letter-spacing:0}
+.pill2{height:32px;padding:0 16px;border-radius:16px;background:var(--blue);color:#fff;font-size:14px;font-weight:600}
+.a-pts{display:flex;align-items:center;width:100%;margin-top:10px;padding:12px 0;border-top:1px solid var(--line);font-size:14px;color:var(--ink);text-align:left}
+.a-pts span{flex:1}
+.a-pts b{font-size:16px;font-variant-numeric:tabular-nums;color:#D97706}
+.a-pts i{margin-left:6px;font-style:normal;color:var(--mute)}
+.sec-t{margin:20px 2px 8px;font-size:14px;font-weight:600}
+.rc-list{display:flex;gap:12px;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:none}
+.rc-list::-webkit-scrollbar{display:none}
+.rc{flex:0 0 78px;display:flex;flex-direction:column;align-items:center;gap:5px;font-size:13px}
+.rc .avatar{width:48px;height:48px;font-size:20px}
+.rc small{color:var(--mute);font-size:11.5px}
+.pay-opt{margin:12px 18px 0;background:rgba(255,255,255,.14);border-radius:16px;padding:2px 14px;color:#fff}
+.po-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0}
+.po-row + .po-row{border-top:1px solid rgba(255,255,255,.18)}
+.po-row b{display:block;font-size:15px}
+.po-row small{opacity:.82;font-size:12px}
+.sw{flex:none;width:48px;height:28px;border-radius:14px;background:rgba(255,255,255,.3);position:relative;transition:background .2s}
+.sw i{position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:left .2s}
+.sw.on{background:#34D399}
+.sw.on i{left:23px}
+.sw[disabled]{opacity:.5}
+.tg2{flex:none;padding:6px 14px;border-radius:15px;background:rgba(255,255,255,.22);color:#fff;font-size:13px;font-weight:600}
+.page-recv{background:linear-gradient(180deg,var(--hd1) 0%,var(--hd2) 100%);color:#fff}
+.page-recv .back{color:#fff}
+.recv-card{margin:8px 20px 0;background:#fff;border-radius:20px;padding:20px 18px;color:var(--ink);text-align:center;box-shadow:0 14px 34px rgba(0,0,0,.2)}
+.rc-head{display:flex;align-items:center;gap:12px;text-align:left}
+.rc-head b{display:block;font-size:17px}
+.rc-head small{color:var(--mute);font-size:13px}
+.qr-box{margin:16px auto 0;padding:10px;border:1.5px solid var(--line);border-radius:14px;width:min(80%,270px);background:#fff}
+.qr-box svg{display:block;width:100%;height:auto;shape-rendering:crispEdges}
+.rv-amt{margin-top:12px;font-size:20px;font-weight:700;font-variant-numeric:tabular-nums}
+.rc-tip{margin:12px 0 0;color:var(--mute);font-size:12.5px;line-height:1.6}
+.rc-actions{display:flex;gap:10px;margin-top:14px}
+.rc-actions button{flex:1;height:42px;border-radius:21px;background:var(--blue-l);color:var(--blue);font-weight:600;font-size:14.5px}
+.page-scan{background:#000;color:#fff}
+#sc-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.page-scan .topbar{position:relative;z-index:2;background:linear-gradient(180deg,rgba(0,0,0,.55),transparent)}
+.page-scan .back{color:#fff}
+.sc-frame{position:absolute;left:50%;top:42%;width:240px;height:240px;transform:translate(-50%,-50%);z-index:1;pointer-events:none;box-shadow:0 0 0 9999px rgba(0,0,0,.45)}
+.sc-frame i{position:absolute;width:26px;height:26px;border:3px solid #fff}
+.sc-frame i:nth-child(1){left:-2px;top:-2px;border-right:0;border-bottom:0;border-radius:8px 0 0 0}
+.sc-frame i:nth-child(2){right:-2px;top:-2px;border-left:0;border-bottom:0;border-radius:0 8px 0 0}
+.sc-frame i:nth-child(3){left:-2px;bottom:-2px;border-right:0;border-top:0;border-radius:0 0 0 8px}
+.sc-frame i:nth-child(4){right:-2px;bottom:-2px;border-left:0;border-top:0;border-radius:0 0 8px 0}
+.sc-frame b{position:absolute;left:8px;right:8px;top:6px;height:2px;background:var(--hd2);box-shadow:0 0 10px var(--hd2);animation:scanline 2.2s ease-in-out infinite}
+@keyframes scanline{0%{top:6px}50%{top:230px}100%{top:6px}}
+.sc-tip{position:absolute;left:0;right:0;top:calc(42% + 150px);text-align:center;z-index:1;font-size:14px;opacity:.92}
+.sc-act{position:absolute;left:0;right:0;bottom:calc(36px + var(--sb));display:flex;justify-content:center;z-index:2}
+.sc-act button{padding:12px 24px;border-radius:24px;background:rgba(255,255,255,.2);color:#fff;font-size:15px;font-weight:600;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.th-list{padding:6px 16px 24px;display:grid;gap:14px}
+.th-card{position:relative;display:block;width:100%;border-radius:14px;overflow:hidden;background:#fff;text-align:left;box-shadow:0 2px 10px rgba(31,35,41,.08);border:2px solid transparent}
+.th-card.on{border-color:var(--blue)}
+.th-art{height:112px;position:relative;overflow:hidden}
+.th-art svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.th-info{padding:10px 14px}
+.th-info b{display:block;font-size:15.5px}
+.th-info span{font-size:12.5px;color:var(--mute)}
+.th-ck{position:absolute;right:12px;top:12px;width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,.35);border:2px solid #fff}
+.th-card.on .th-ck{background:var(--blue)}
+.th-card.on .th-ck:after{content:"✓";color:#fff;font-size:14px;display:grid;place-items:center;height:100%;font-style:normal}
+.rows .r .sub{display:block;font-size:12px;color:var(--mute);margin-top:2px}
+.pts-actions .btn{margin-top:0}
 
 /* ───── 其他 ───── */
 .toast{position:absolute;left:50%;bottom:calc(96px + var(--sb));transform:translate(-50%,20px);max-width:86%;padding:11px 18px;border-radius:22px;
@@ -446,38 +517,347 @@ label{display:block;font-size:13px;color:var(--mute);margin:14px 0 6px}
         <button class="hd-btn" id="hd-me" type="button" aria-label="我的"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg></button>
       </div>
       <div class="quick">
+        <button id="q-scan" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><path d="M4 12h16"/></svg><span>掃一掃</span></button>
         <button id="q-pay" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6v12M8 6v12M11 6v12M15 6v12M18 6v12M20.5 6v12"/></svg><span>付款碼</span></button>
-        <button id="q-topup" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h15a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V7z"/><path d="M3 7l12-3v3"/><path d="M12 11v6M9 14h6"/></svg><span>入錢</span></button>
+        <button id="q-recv" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h2v2h-2zM18 14h2v2M14 18h2M18 18h2v2h-2z"/></svg><span>收款碼</span></button>
         <button id="q-transfer" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h14M14 4l4 4-4 4"/><path d="M20 16H6M10 12l-4 4 4 4"/></svg><span>轉賬</span></button>
-        <button id="q-points" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7l1.6 3.3 3.6.5-2.6 2.5.6 3.6-3.2-1.7-3.2 1.7.6-3.6-2.6-2.5 3.6-.5z"/></svg><span>A Point</span></button>
       </div>
     </div>
 
-    <div class="asset">
-      <div>
+    <div class="asset2">
+      <div class="a-top">
         <div class="lbl">可用餘額 <button class="eye" id="eye" type="button" aria-label="顯示或隱藏餘額"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
-        <div class="val" id="bal"><small>HK$</small>0.00</div>
+        <button class="pill2" id="btn-topup" type="button">＋ 入錢</button>
       </div>
-      <button id="pts-card" type="button"><div class="lbl">A Point 積分 ›</div><div class="val" id="pts-n">0</div></button>
+      <div class="val" id="bal"><small>HK$</small>0.00</div>
+      <button class="a-pts" id="pts-card" type="button"><span>A Point 積分</span><b id="pts-n">0</b><i>›</i></button>
     </div>
 
     <div class="svc">
       <div class="svc-h">常用服務</div>
       <div class="svc-g">
-        <button id="g-pay" type="button"><span class="si c-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6v12M8 6v12M11 6v12M15 6v12M18 6v12M20.5 6v12"/></svg></span>付款碼</button>
         <button id="g-topup" type="button"><span class="si c-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h15a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V7z"/><path d="M3 7l12-3v3"/><path d="M12 11v6M9 14h6"/></svg></span>入錢</button>
         <button id="g-transfer" type="button"><span class="si c-purple"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h14M14 4l4 4-4 4"/><path d="M20 16H6M10 12l-4 4 4 4"/></svg></span>轉賬</button>
         <button id="g-points" type="button"><span class="si c-gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7l1.6 3.3 3.6.5-2.6 2.5.6 3.6-3.2-1.7-3.2 1.7.6-3.6-2.6-2.5 3.6-.5z"/></svg></span>A Point</button>
         <button id="g-list" type="button"><span class="si c-cyan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></svg></span>賬單</button>
-        <button id="g-pin" type="button"><span class="si c-orange"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>支付密碼</button>
+        <button id="g-theme" type="button"><span class="si c-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></span>界面主題</button>
         <button id="g-name" type="button"><span class="si c-red"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13 7l4 4"/></svg></span>修改名字</button>
+        <button id="g-pin" type="button"><span class="si c-orange"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>支付密碼</button>
         <button id="g-me" type="button"><span class="si c-gray"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg></span>我的帳戶</button>
       </div>
     </div>
 
     <div class="bn" id="bn">
-      <div class="cover" id="cover">
-        <svg viewBox="0 0 480 250" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <div class="cover" id="cover"></div>
+      <button class="s2" id="bn-pts" type="button"><div class="txt"><b>付款賺 A Point 積分</b><span>1,000 積分 = HK$1 · 在付款碼頁選擇抵扣</span></div></button>
+      <button class="s3" id="bn-topup" type="button"><div class="txt"><b>現金入錢</b><span>到店內收銀機,出示條碼即可增值</span></div></button>
+    </div>
+    <div class="bn-dots" id="bn-dots"><i class="on"></i><i></i><i></i></div>
+
+    <div class="sec-h"><span>最近賬單</span><button id="sec-all" type="button">全部 ›</button></div>
+    <div class="list" id="txlist"></div>
+    <div class="pad-b"></div>
+  </section>
+
+  <!-- ═════ 賬單 ═════ -->
+  <section id="bills" class="screen tab">
+    <div class="nav">賬單</div>
+    <div class="seg2" id="bill-seg"><button data-f="all" class="on" type="button">全部</button><button data-f="out" type="button">支出</button><button data-f="in" type="button">收入</button></div>
+    <div class="bsum"><span>支出<b id="bs-out">HK$0.00</b></span><span>收入<b id="bs-in">HK$0.00</b></span></div>
+    <div class="list" id="bills-list" style="margin-top:10px"></div>
+    <div class="pad-b"></div>
+  </section>
+
+  <!-- ═════ 我的 ═════ -->
+  <section id="me" class="screen tab">
+    <div class="me-hd">
+      <div class="avatar" id="me-av">?</div>
+      <div><b id="me-name"></b><small class="num" id="me-phone"></small></div>
+    </div>
+    <div class="asset" style="margin-top:-32px">
+      <div><div class="lbl">可用餘額</div><div class="val"><small>HK$</small><span id="me-bal">0.00</span></div></div>
+      <button id="me-pts-card" type="button"><div class="lbl">A Point 積分 ›</div><div class="val" id="me-pts">0</div></button>
+    </div>
+    <div class="rows">
+      <button class="r" id="me-name-edit" type="button"><span>修改名字</span><span class="v">›</span></button>
+      <button class="r" id="me-pin" type="button"><span>修改支付密碼</span><span class="v">›</span></button>
+      <div class="r" id="me-nopin-row"><span>小額免密支付<small class="sub">單筆不大於 HK$200,付款時免輸入密碼</small></span><button class="tg" id="me-nopin" type="button">啟用</button></div>
+      <div class="r" id="me-bio-row" hidden><span id="me-bio-name">Face ID 解鎖</span><button class="tg" id="me-bio" type="button">啟用</button></div>
+      <button class="r" id="me-theme" type="button"><span>界面主題</span><span class="v" id="me-theme-v">香港 · 夜色 ›</span></button>
+    </div>
+    <button class="btn danger" id="me-logout" type="button">登出</button>
+    <div class="pad-b"></div>
+  </section>
+
+  <nav class="tb" id="tabbar" hidden>
+    <button data-tab="home" class="on" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>首頁</span></button>
+    <button data-tab="bills" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></svg><span>賬單</span></button>
+    <button id="t-pay" class="mid" type="button" aria-label="付款"><span class="fab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6v12M8 6v12M11 6v12M15 6v12M18 6v12M20.5 6v12"/></svg></span><span>付款</span></button>
+    <button id="t-pts" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7l1.6 3.3 3.6.5-2.6 2.5.6 3.6-3.2-1.7-3.2 1.7.6-3.6-2.6-2.5 3.6-.5z"/></svg><span>積分</span></button>
+    <button data-tab="me" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg><span>我的</span></button>
+  </nav>
+
+  <!-- ═════ 付款頁(整頁) ═════ -->
+  <section id="pg-pay" class="screen page-pay">
+    <div class="topbar"><button class="back" data-back type="button" aria-label="返回"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><span>付款碼</span><span class="ph"></span></div>
+    <div id="pay-lock">
+      <div class="lock-head">
+        <div class="lock-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div>
+        <h2>輸入支付密碼</h2>
+        <p>驗證後顯示付款碼</p>
+      </div>
+      <button class="bio-btn" id="pay-bio" type="button" hidden><span class="bio-ico"></span><span class="bio-name">使用 Face ID</span></button>
+      <div class="pad dark" id="pay-pad"></div>
+      <p class="err light" id="pay-err"></p>
+    </div>
+    <div id="pay-code" hidden>
+      <div class="code-card">
+        <div class="cc-head">
+          <div><b>向店員出示</b><small>由收銀機掃描付款</small></div>
+          <div class="ring"><svg viewBox="0 0 44 44"><circle class="bg" cx="22" cy="22" r="19"/><circle class="fg" id="pay-ring" cx="22" cy="22" r="19"/></svg><span id="pay-sec">30</span></div>
+        </div>
+        <div class="bc-box"><svg id="pay-bc"></svg></div>
+        <div class="digits" id="pay-digits"></div>
+        <div class="cc-foot"><span>目前餘額</span><b class="num" id="pay-bal"></b></div>
+      </div>
+      <div class="pay-opt">
+        <div class="po-row"><div><b>A Point 抵扣</b><small id="pp-sub">每 1,000 積分抵扣 HK$1</small></div><button class="sw" id="pp-sw" type="button" role="switch" aria-checked="false"><i></i></button></div>
+        <div class="po-row" id="pn-row" hidden><div><b>小額免密</b><small>單筆不大於 HK$200 免輸入密碼</small></div><button class="tg2" id="pn-unlock" type="button">輸入密碼</button></div>
+      </div>
+      <p class="tip">條碼每 30 秒自動更新<br>建議調高螢幕亮度,方便掃描</p>
+    </div>
+    <div class="pg-pad-b"></div>
+  </section>
+
+  <!-- ═════ 入錢頁(整頁) ═════ -->
+  <section id="pg-topup" class="screen page-topup">
+    <div class="topbar"><button class="back" data-back type="button" aria-label="返回"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><span>現金入錢</span><span class="ph"></span></div>
+    <div class="code-card">
+      <div class="cc-head">
+        <div><b>入錢條碼</b><small>到收銀機,由店員掃描</small></div>
+        <div class="chip" id="tu-count">5:00</div>
+      </div>
+      <div class="bc-box"><svg id="tu-bc"></svg></div>
+      <div class="digits" id="tu-digits"></div>
+      <div class="bar"><i id="tu-bar"></i></div>
+    </div>
+    <ol class="steps">
+      <li>前往店內收銀機</li>
+      <li>出示上方條碼,由店員掃描</li>
+      <li>交付現金,餘額即時增加</li>
+    </ol>
+    <p class="tip">此條碼只屬於你的帳戶,每 5 分鐘自動更換<br>餘額只能在店內收銀機以現金增值</p>
+    <div class="pg-pad-b"></div>
+    <svg class="skyline" viewBox="0 0 480 90" preserveAspectRatio="none" aria-hidden="true">
+      <g fill="#16113f"><rect x="0" y="54" width="30" height="36"/><rect x="34" y="40" width="22" height="50"/><rect x="60" y="62" width="34" height="28"/>
+      <polygon points="104,90 104,30 112,16 120,30 120,90"/><rect x="124" y="48" width="28" height="42"/><polygon points="160,90 160,36 176,22 176,90"/>
+      <rect x="180" y="56" width="26" height="34"/><polygon points="214,90 214,24 224,8 234,24 234,90"/><rect x="238" y="50" width="30" height="40"/>
+      <rect x="272" y="36" width="26" height="54"/><rect x="302" y="58" width="32" height="32"/><polygon points="340,90 340,28 348,14 356,28 356,90"/>
+      <rect x="360" y="46" width="28" height="44"/><rect x="392" y="60" width="26" height="30"/><rect x="422" y="38" width="30" height="52"/><rect x="456" y="56" width="24" height="34"/></g>
+    </svg>
+  </section>
+
+  <!-- ═════ 轉賬頁(整頁) ═════ -->
+  <section id="pg-transfer" class="screen">
+    <div class="topbar"><button class="back" id="tr-back" type="button" aria-label="返回"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><span id="tr-title">轉賬</span><span class="ph"></span></div>
+
+    <div id="tr-s1" class="tr-body">
+      <label for="tr-phone">收款人電話號碼</label>
+      <div class="field"><span class="pre">+852</span><input id="tr-phone" inputmode="numeric" maxlength="8" placeholder="8 位電話號碼"></div>
+      <p class="err" id="tr-err1"></p>
+      <button class="btn" id="tr-next" type="button">下一步</button>
+      <div id="tr-recent" hidden>
+        <div class="sec-t">最近轉賬</div>
+        <div class="rc-list" id="tr-recent-list"></div>
+      </div>
+      <p class="note">只能轉賬給已註冊 E Pay 的用戶。也可以用「掃一掃」掃描對方的收款碼。轉賬需要輸入支付密碼確認。</p>
+    </div>
+
+    <div id="tr-s2" class="tr-body" hidden>
+      <div class="rcpt"><div class="avatar" id="tr-av">?</div><div><b id="tr-name"></b><small id="tr-who" class="num"></small></div></div>
+      <label for="tr-amt">轉賬金額</label>
+      <div class="amt-box"><span>HK$</span><input id="tr-amt" inputmode="decimal" placeholder="0.00" autocomplete="off"></div>
+      <div class="avail num" id="tr-avail"></div>
+      <label for="tr-remark">留言(選填)</label>
+      <div class="field"><input id="tr-remark" maxlength="20" placeholder="例如:飯錢" autocomplete="off"></div>
+      <p class="err" id="tr-err2"></p>
+      <button class="btn" id="tr-confirm" type="button">下一步</button>
+    </div>
+
+    <div id="tr-s3" class="tr-body tr-pin" hidden>
+      <div class="lock-head">
+        <div class="lock-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div>
+        <h2>輸入支付密碼</h2>
+        <p id="tr-summary" class="num"></p>
+      </div>
+      <button class="bio-btn" id="tr-bio" type="button" hidden><span class="bio-ico"></span><span class="bio-name">使用 Face ID</span></button>
+      <div class="pad" id="tr-pad"></div>
+      <p class="err" id="tr-err3"></p>
+    </div>
+  </section>
+
+  <!-- ═════ 成功頁(整頁) ═════ -->
+  <section id="pg-ok" class="screen ok-page">
+    <div class="ok-top" id="ok-hero" data-kind="pay">
+      <div id="ok-check"></div>
+      <h2 id="ok-title"></h2>
+      <div class="amt num" id="ok-amt"></div>
+    </div>
+    <div class="ok-card" id="ok-rows"></div>
+    <button class="btn" id="ok-done" type="button">完成</button>
+    <div class="pg-pad-b"></div>
+  </section>
+
+  <!-- ═════ 掃一掃(整頁) ═════ -->
+  <section id="pg-scan" class="screen page-scan">
+    <video id="sc-video" playsinline muted autoplay></video>
+    <canvas id="sc-canvas" hidden></canvas>
+    <div class="topbar"><button class="back" data-back type="button" aria-label="返回"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><span>掃一掃</span><span class="ph"></span></div>
+    <div class="sc-frame"><i></i><i></i><i></i><i></i><b></b></div>
+    <p class="sc-tip">將二維碼放入框內,自動掃描</p>
+    <div class="sc-act"><button id="sc-mine" type="button">我的收款碼</button></div>
+  </section>
+
+  <!-- ═════ 收款碼(整頁) ═════ -->
+  <section id="pg-recv" class="screen page-recv">
+    <div class="topbar"><button class="back" data-back type="button" aria-label="返回"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><span>收款碼</span><span class="ph"></span></div>
+    <div class="recv-card">
+      <div class="rc-head"><div class="avatar" id="rv-av">?</div><div><b id="rv-name"></b><small class="num" id="rv-phone"></small></div></div>
+      <div class="qr-box"><svg id="rv-qr" viewBox="0 0 10 10"></svg></div>
+      <div class="rv-amt" id="rv-amt" hidden></div>
+      <p class="rc-tip" id="rv-tip">請對方打開 E Pay「掃一掃」掃描此二維碼,即可向你轉賬</p>
+      <div class="rc-actions"><button id="rv-set" type="button">設置金額</button><button id="rv-copy" type="button">複製連結</button></div>
+    </div>
+    <p class="tip">收款碼只包含你的電話號碼(及你設置的金額),不含任何密碼。對方轉賬時須自己輸入支付密碼。</p>
+    <div class="pg-pad-b"></div>
+  </section>
+
+  <!-- ═════ 界面主題(整頁) ═════ -->
+  <section id="pg-theme" class="screen">
+    <div class="topbar"><button class="back" data-back type="button" aria-label="返回"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><span>界面主題</span><span class="ph"></span></div>
+    <p class="note" style="margin:0 24px 12px">選擇你喜歡的文化背景,封面與主色會一起更換</p>
+    <div class="th-list" id="th-list"></div>
+  </section>
+
+  <!-- ═════ App 鎖(Face ID 解鎖) ═════ -->
+  <section id="lock" class="screen">
+    <div class="pin-wrap">
+      <div class="avatar" id="lk-av">E</div>
+      <h2>歡迎回來</h2>
+      <p class="sub" id="lk-sub">使用 Face ID 解鎖 E Pay</p>
+      <button class="bio-big" id="lk-bio" type="button" aria-label="生物辨識解鎖"><span class="bio-ico"></span></button>
+      <p class="err" id="lk-err"></p>
+      <div class="pad" id="lk-pad" hidden></div>
+      <button class="link" id="lk-pin" type="button">改用支付密碼</button>
+      <button class="link" id="lk-logout" type="button">登出</button>
+    </div>
+  </section>
+
+  <!-- ═════ A Point 積分頁(整頁) ═════ -->
+  <section id="pg-points" class="screen page-pts">
+    <div class="pts-hero">
+      <div class="topbar"><button class="back" id="pts-back" type="button" aria-label="返回"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><span>A Point 積分</span><span class="ph"></span></div>
+      <div class="lbl">我的積分</div>
+      <div class="big" id="pts-big">0</div>
+      <div class="rate">1,000 積分 = HK$1(只能付款抵扣)</div>
+    </div>
+    <div class="pts-actions">
+      <button class="btn" id="pts-go" type="button">去付款並使用積分</button>
+      <ul class="rules">
+        <li>在店內以 E Pay 付款,每實付 HK$1 可獲得 1 積分(不足 HK$1 不計)</li>
+        <li>付款時打開付款碼,在頁面選擇「A Point 抵扣」才會使用:每 1,000 積分抵扣 HK$1</li>
+        <li>積分只能用於付款抵扣,不能兌換現金或餘額,也不能轉賬</li>
+        <li>入錢及轉賬不獲積分</li>
+      </ul>
+    </div>
+    <div class="list-head">積分紀錄</div>
+    <div class="list" id="pts-list"></div>
+    <div class="pg-pad-b"></div>
+  </section>
+
+  <div class="sheet" id="sheet-pinchg" aria-hidden="true">
+    <div class="scrim" data-close></div>
+    <div class="panel">
+      <div class="grab"></div>
+      <h3 id="pc-title">請輸入目前的支付密碼</h3>
+      <div class="pad" id="pc-pad" style="margin-top:22px"></div>
+      <p class="err" id="pc-err"></p>
+      <button class="link" data-close type="button" style="display:block;margin:0 auto">取消</button>
+    </div>
+  </div>
+
+  <div class="sheet" id="sheet-askpin" aria-hidden="true">
+    <div class="scrim" data-close></div>
+    <div class="panel">
+      <div class="grab"></div>
+      <h3 id="ap-title">輸入支付密碼</h3>
+      <div class="pad" id="ap-pad" style="margin-top:22px"></div>
+      <p class="err" id="ap-err"></p>
+      <button class="link" data-close type="button" style="display:block;margin:0 auto">取消</button>
+    </div>
+  </div>
+
+  <div class="sheet" id="sheet-recv" aria-hidden="true">
+    <div class="scrim" data-close></div>
+    <div class="panel">
+      <div class="grab"></div>
+      <h3>設置收款金額</h3>
+      <div class="amt-box" style="margin-top:16px;background:var(--bg)"><span>HK$</span><input id="rv-a" inputmode="decimal" placeholder="0.00" autocomplete="off"></div>
+      <div class="field" style="margin-top:12px"><input id="rv-n" maxlength="20" placeholder="備註(選填),例如:飯錢" autocomplete="off"></div>
+      <p class="err" id="rv-err"></p>
+      <button class="btn" id="rv-ok" type="button">確定</button>
+      <button class="link" id="rv-clear" type="button" style="display:block;margin:6px auto 0">清除金額(不限金額)</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <div class="demo" id="demo" hidden>
+    示範模式:資料只存在本機瀏覽器。打開「入錢」或「付款」條碼後,可按下面按鈕模擬收銀機掃描。
+    <div><button id="demo-topup" type="button">模擬增值 HK$100</button><button id="demo-pay" type="button">模擬收款 HK$18</button></div>
+  </div>
+</div>
+
+<script>
+'use strict';
+/* ═══════════════ 設定 ═══════════════ */
+const CONFIG = {
+  API_URL: "https://script.google.com/macros/s/AKfycbzHpOJ6AQcnYM9WlU3KJc5RBzwn2_EGaPrTPFJ8w7_a-vfxgebUMPn9KBpud3NoMHOi/exec",   // 留空 = 示範模式
+  COVER_IMAGE: "",      // 想換封面?填入圖片網址或 data URI,留空則使用內建香港夜景插畫
+  CURRENCY: "HK$",
+  // 公告備援:連不上伺服器時使用(正常情況以 Code.gs 的 CFG.NOTICE 為準)
+  NOTICE: { text: '', pausedText: '', from: '', until: '' },
+};
+const DEMO = !/^https:\/\/script\.google\.com\//.test(CONFIG.API_URL);
+const PHONE_RE = /^[2-9]\d{7}$/;
+
+/* ═══════════════ 鎖定縮放(手機) ═══════════════ */
+['gesturestart', 'gesturechange', 'gestureend'].forEach(ev => document.addEventListener(ev, e => e.preventDefault()));
+document.addEventListener('touchmove', e => { if (e.touches.length > 1 || (e.scale && e.scale !== 1)) e.preventDefault(); }, { passive: false });
+document.addEventListener('wheel', e => { if (e.ctrlKey) e.preventDefault(); }, { passive: false });
+try { if (screen.orientation && screen.orientation.lock) screen.orientation.lock('portrait').catch(() => {}); } catch (e) {}
+
+/* ═══════════════ 工具 ═══════════════ */
+const $ = s => document.querySelector(s);
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const mkErr = (code, msg) => { const e = new Error(msg); e.code = code; return e; };
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ls = {
+  get(k) { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} },
+  del(k) { try { localStorage.removeItem(k); } catch (e) {} },
+};
+const fmt = c => (Math.abs(c) / 100).toLocaleString('en-HK', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const money = c => (c < 0 ? '-' : '') + CONFIG.CURRENCY + fmt(c);
+const group = s => s.replace(/(\d{4})(?=\d)/g, '$1 ');
+const uid = () => (window.crypto && crypto.randomUUID) ? crypto.randomUUID().replace(/-/g, '').slice(0, 20) : String(Date.now()) + Math.random().toString(36).slice(2, 8);
+const firstChar = s => Array.from(String(s || '').trim())[0] || '?';
+const cleanName = s => String(s || '').replace(/[\u0000-\u001f\u007f<>]/g, '').replace(/\s+/g, ' ').trim();
+const nameOk = s => { const n = Array.from(s).length; return n >= 1 && n <= 12; };
+const state = { token: ls.get('epay.token'), phone: ls.get('epay.phone'), name: '', balance: 0, points: 0, tx: [], nopin: false, hide: ls.get('epay.hide') === '1', needPin: false };
+
+const THEMES = {
+  hk: { name: '香港 · 夜色', sub: '維港兩岸的璀璨燈火', vars: { '--blue': '#1677FF', '--blue-d': '#0E5AD6', '--blue-dd': '#083a96', '--blue-l': '#E8F1FF', '--hd1': '#1677FF', '--hd2': '#2F86FF' }, svg: `<svg viewBox="0 0 480 250" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
         <defs>
           <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0" stop-color="#141a52"/><stop offset=".42" stop-color="#4d2a86"/>
@@ -543,282 +923,85 @@ label{display:block;font-size:13px;color:var(--mute);margin:14px 0 6px}
           <text x="29" y="80" text-anchor="middle" font-size="22" font-weight="700" fill="#ff9db0" font-family="'PingFang HK','Microsoft JhengHei',serif">利</text>
           <text x="29" y="108" text-anchor="middle" font-size="22" font-weight="700" fill="#ffd27a" font-family="'PingFang HK','Microsoft JhengHei',serif">是</text>
         </g>
-      </svg>
-        <div class="txt"><b>香港 · 夜色</b><span>E Pay 電子錢包</span></div>
-      </div>
-      <button class="s2" id="bn-pts" type="button"><div class="txt"><b>付款賺 A Point 積分</b><span>每 HK$1 得 1 積分 · 100 積分 = HK$1</span></div></button>
-      <button class="s3" id="bn-topup" type="button"><div class="txt"><b>現金入錢</b><span>到店內收銀機,出示條碼即可增值</span></div></button>
-    </div>
-    <div class="bn-dots" id="bn-dots"><i class="on"></i><i></i><i></i></div>
-
-    <div class="sec-h"><span>最近賬單</span><button id="sec-all" type="button">全部 ›</button></div>
-    <div class="list" id="txlist"></div>
-    <div class="pad-b"></div>
-  </section>
-
-  <!-- ═════ 賬單 ═════ -->
-  <section id="bills" class="screen tab">
-    <div class="nav">賬單</div>
-    <div class="seg2" id="bill-seg"><button data-f="all" class="on" type="button">全部</button><button data-f="out" type="button">支出</button><button data-f="in" type="button">收入</button></div>
-    <div class="bsum"><span>支出<b id="bs-out">HK$0.00</b></span><span>收入<b id="bs-in">HK$0.00</b></span></div>
-    <div class="list" id="bills-list" style="margin-top:10px"></div>
-    <div class="pad-b"></div>
-  </section>
-
-  <!-- ═════ 我的 ═════ -->
-  <section id="me" class="screen tab">
-    <div class="me-hd">
-      <div class="avatar" id="me-av">?</div>
-      <div><b id="me-name"></b><small class="num" id="me-phone"></small></div>
-    </div>
-    <div class="asset" style="margin-top:-32px">
-      <div><div class="lbl">可用餘額</div><div class="val"><small>HK$</small><span id="me-bal">0.00</span></div></div>
-      <button id="me-pts-card" type="button"><div class="lbl">A Point 積分 ›</div><div class="val" id="me-pts">0</div></button>
-    </div>
-    <div class="rows">
-      <button class="r" id="me-name-edit" type="button"><span>修改名字</span><span class="v">›</span></button>
-      <button class="r" id="me-pin" type="button"><span>修改支付密碼</span><span class="v">›</span></button>
-      <div class="r" id="me-bio-row" hidden><span id="me-bio-name">Face ID 解鎖</span><button class="tg" id="me-bio" type="button">啟用</button></div>
-    </div>
-    <button class="btn danger" id="me-logout" type="button">登出</button>
-    <div class="pad-b"></div>
-  </section>
-
-  <nav class="tb" id="tabbar" hidden>
-    <button data-tab="home" class="on" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>首頁</span></button>
-    <button data-tab="bills" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></svg><span>賬單</span></button>
-    <button id="t-pay" class="mid" type="button" aria-label="付款"><span class="fab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6v12M8 6v12M11 6v12M15 6v12M18 6v12M20.5 6v12"/></svg></span><span>付款</span></button>
-    <button id="t-pts" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7l1.6 3.3 3.6.5-2.6 2.5.6 3.6-3.2-1.7-3.2 1.7.6-3.6-2.6-2.5 3.6-.5z"/></svg><span>積分</span></button>
-    <button data-tab="me" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg><span>我的</span></button>
-  </nav>
-
-  <!-- ═════ 付款頁(整頁) ═════ -->
-  <section id="pg-pay" class="screen page-pay">
-    <div class="topbar"><button class="back" data-back type="button" aria-label="返回"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><span>付款碼</span><span class="ph"></span></div>
-    <div id="pay-lock">
-      <div class="lock-head">
-        <div class="lock-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div>
-        <h2>輸入支付密碼</h2>
-        <p>驗證後顯示付款碼</p>
-      </div>
-      <button class="bio-btn" id="pay-bio" type="button" hidden><span class="bio-ico"></span><span class="bio-name">使用 Face ID</span></button>
-      <div class="pad dark" id="pay-pad"></div>
-      <p class="err light" id="pay-err"></p>
-    </div>
-    <div id="pay-code" hidden>
-      <div class="code-card">
-        <div class="cc-head">
-          <div><b>向店員出示</b><small>由收銀機掃描付款</small></div>
-          <div class="ring"><svg viewBox="0 0 44 44"><circle class="bg" cx="22" cy="22" r="19"/><circle class="fg" id="pay-ring" cx="22" cy="22" r="19"/></svg><span id="pay-sec">30</span></div>
-        </div>
-        <div class="bc-box"><svg id="pay-bc"></svg></div>
-        <div class="digits" id="pay-digits"></div>
-        <div class="cc-foot"><span>目前餘額</span><b class="num" id="pay-bal"></b></div>
-      </div>
-      <p class="tip">條碼每 30 秒自動更新<br>建議調高螢幕亮度,方便掃描</p>
-    </div>
-    <div class="pg-pad-b"></div>
-  </section>
-
-  <!-- ═════ 入錢頁(整頁) ═════ -->
-  <section id="pg-topup" class="screen page-topup">
-    <div class="topbar"><button class="back" data-back type="button" aria-label="返回"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><span>現金入錢</span><span class="ph"></span></div>
-    <div class="code-card">
-      <div class="cc-head">
-        <div><b>入錢條碼</b><small>到收銀機,由店員掃描</small></div>
-        <div class="chip" id="tu-count">5:00</div>
-      </div>
-      <div class="bc-box"><svg id="tu-bc"></svg></div>
-      <div class="digits" id="tu-digits"></div>
-      <div class="bar"><i id="tu-bar"></i></div>
-    </div>
-    <ol class="steps">
-      <li>前往店內收銀機</li>
-      <li>出示上方條碼,由店員掃描</li>
-      <li>交付現金,餘額即時增加</li>
-    </ol>
-    <p class="tip">此條碼只屬於你的帳戶,每 5 分鐘自動更換<br>餘額只能在店內收銀機以現金增值</p>
-    <div class="pg-pad-b"></div>
-    <svg class="skyline" viewBox="0 0 480 90" preserveAspectRatio="none" aria-hidden="true">
-      <g fill="#16113f"><rect x="0" y="54" width="30" height="36"/><rect x="34" y="40" width="22" height="50"/><rect x="60" y="62" width="34" height="28"/>
-      <polygon points="104,90 104,30 112,16 120,30 120,90"/><rect x="124" y="48" width="28" height="42"/><polygon points="160,90 160,36 176,22 176,90"/>
-      <rect x="180" y="56" width="26" height="34"/><polygon points="214,90 214,24 224,8 234,24 234,90"/><rect x="238" y="50" width="30" height="40"/>
-      <rect x="272" y="36" width="26" height="54"/><rect x="302" y="58" width="32" height="32"/><polygon points="340,90 340,28 348,14 356,28 356,90"/>
-      <rect x="360" y="46" width="28" height="44"/><rect x="392" y="60" width="26" height="30"/><rect x="422" y="38" width="30" height="52"/><rect x="456" y="56" width="24" height="34"/></g>
-    </svg>
-  </section>
-
-  <!-- ═════ 轉賬頁(整頁) ═════ -->
-  <section id="pg-transfer" class="screen">
-    <div class="topbar"><button class="back" id="tr-back" type="button" aria-label="返回"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><span id="tr-title">轉賬</span><span class="ph"></span></div>
-
-    <div id="tr-s1" class="tr-body">
-      <label for="tr-phone">收款人電話號碼</label>
-      <div class="field"><span class="pre">+852</span><input id="tr-phone" inputmode="numeric" maxlength="8" placeholder="8 位電話號碼"></div>
-      <p class="err" id="tr-err1"></p>
-      <button class="btn" id="tr-next" type="button">下一步</button>
-      <p class="note">只能轉賬給已註冊 E Pay 的用戶。轉賬需要輸入支付密碼確認。</p>
-    </div>
-
-    <div id="tr-s2" class="tr-body" hidden>
-      <div class="rcpt"><div class="avatar" id="tr-av">?</div><div><b id="tr-name"></b><small id="tr-who" class="num"></small></div></div>
-      <label for="tr-amt">轉賬金額</label>
-      <div class="amt-box"><span>HK$</span><input id="tr-amt" inputmode="decimal" placeholder="0.00" autocomplete="off"></div>
-      <div class="avail num" id="tr-avail"></div>
-      <label for="tr-remark">留言(選填)</label>
-      <div class="field"><input id="tr-remark" maxlength="20" placeholder="例如:飯錢" autocomplete="off"></div>
-      <p class="err" id="tr-err2"></p>
-      <button class="btn" id="tr-confirm" type="button">下一步</button>
-    </div>
-
-    <div id="tr-s3" class="tr-body tr-pin" hidden>
-      <div class="lock-head">
-        <div class="lock-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div>
-        <h2>輸入支付密碼</h2>
-        <p id="tr-summary" class="num"></p>
-      </div>
-      <button class="bio-btn" id="tr-bio" type="button" hidden><span class="bio-ico"></span><span class="bio-name">使用 Face ID</span></button>
-      <div class="pad" id="tr-pad"></div>
-      <p class="err" id="tr-err3"></p>
-    </div>
-  </section>
-
-  <!-- ═════ 成功頁(整頁) ═════ -->
-  <section id="pg-ok" class="screen ok-page">
-    <div class="ok-top" id="ok-hero" data-kind="pay">
-      <div id="ok-check"></div>
-      <h2 id="ok-title"></h2>
-      <div class="amt num" id="ok-amt"></div>
-    </div>
-    <div class="ok-card" id="ok-rows"></div>
-    <button class="btn" id="ok-done" type="button">完成</button>
-    <div class="pg-pad-b"></div>
-  </section>
-
-  <!-- ═════ App 鎖(Face ID 解鎖) ═════ -->
-  <section id="lock" class="screen">
-    <div class="pin-wrap">
-      <div class="avatar" id="lk-av">E</div>
-      <h2>歡迎回來</h2>
-      <p class="sub" id="lk-sub">使用 Face ID 解鎖 E Pay</p>
-      <button class="bio-big" id="lk-bio" type="button" aria-label="生物辨識解鎖"><span class="bio-ico"></span></button>
-      <p class="err" id="lk-err"></p>
-      <div class="pad" id="lk-pad" hidden></div>
-      <button class="link" id="lk-pin" type="button">改用支付密碼</button>
-      <button class="link" id="lk-logout" type="button">登出</button>
-    </div>
-  </section>
-
-  <!-- ═════ A Point 積分頁(整頁) ═════ -->
-  <section id="pg-points" class="screen page-pts">
-    <div class="pts-hero">
-      <div class="topbar"><button class="back" id="pts-back" type="button" aria-label="返回"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><span>A Point 積分</span><span class="ph"></span></div>
-      <div class="lbl">我的積分</div>
-      <div class="big" id="pts-big">0</div>
-      <div class="rate">100 積分 = HK$1</div>
-    </div>
-    <div id="pts-s1">
-      <div class="pts-actions">
-        <button class="btn" id="pts-redeem" type="button">兌換成餘額</button>
-        <ul class="rules">
-          <li>在店內以 E Pay 付款,每 HK$1 可獲得 1 積分(不足 HK$1 不計)</li>
-          <li>100 積分可兌換 HK$1,直接存入 E Pay 餘額</li>
-          <li>入錢及轉賬不獲積分</li>
-        </ul>
-      </div>
-      <div class="list-head">積分紀錄</div>
-      <div class="list" id="pts-list"></div>
-    </div>
-    <div id="pts-s2" class="tr-body" hidden>
-      <div class="rcpt" style="margin-top:0;display:block">
-        <label for="pts-amt" style="margin-top:0">兌換積分(須為 100 的倍數)</label>
-        <div class="amt-box" style="padding:10px 0"><input id="pts-amt" inputmode="numeric" placeholder="100" autocomplete="off"><span style="font-size:16px;font-weight:500;color:var(--mute)">積分</span></div>
-        <div class="chips" id="pts-chips"></div>
-        <div class="avail num" id="pts-val" style="margin-top:12px"></div>
-      </div>
-      <p class="err" id="pts-err2"></p>
-      <button class="btn" id="pts-next" type="button">下一步</button>
-    </div>
-    <div id="pts-s3" class="tr-body tr-pin" hidden>
-      <div class="rcpt" style="display:block;text-align:center;margin-top:0">
-        <div class="lock-head" style="padding-top:6px"><h2>輸入支付密碼</h2><p id="pts-summary" class="num"></p></div>
-        <button class="bio-btn" id="pts-bio" type="button" hidden><span class="bio-ico"></span><span class="bio-name">使用 Face ID</span></button>
-        <div class="pad" id="pts-pad"></div>
-        <p class="err" id="pts-err3"></p>
-      </div>
-    </div>
-    <div class="pg-pad-b"></div>
-  </section>
-
-  <div class="sheet" id="sheet-pinchg" aria-hidden="true">
-    <div class="scrim" data-close></div>
-    <div class="panel">
-      <div class="grab"></div>
-      <h3 id="pc-title">請輸入目前的支付密碼</h3>
-      <div class="pad" id="pc-pad" style="margin-top:22px"></div>
-      <p class="err" id="pc-err"></p>
-      <button class="link" data-close type="button" style="display:block;margin:0 auto">取消</button>
-    </div>
-  </div>
-
-  <div class="sheet" id="sheet-askpin" aria-hidden="true">
-    <div class="scrim" data-close></div>
-    <div class="panel">
-      <div class="grab"></div>
-      <h3 id="ap-title">輸入支付密碼</h3>
-      <div class="pad" id="ap-pad" style="margin-top:22px"></div>
-      <p class="err" id="ap-err"></p>
-      <button class="link" data-close type="button" style="display:block;margin:0 auto">取消</button>
-    </div>
-  </div>
-
-  <div class="toast" id="toast" role="status"></div>
-
-  <div class="demo" id="demo" hidden>
-    示範模式:資料只存在本機瀏覽器。打開「入錢」或「付款」條碼後,可按下面按鈕模擬收銀機掃描。
-    <div><button id="demo-topup" type="button">模擬增值 HK$100</button><button id="demo-pay" type="button">模擬收款 HK$18</button></div>
-  </div>
-</div>
-
-<script>
-'use strict';
-/* ═══════════════ 設定 ═══════════════ */
-const CONFIG = {
-  API_URL: "https://script.google.com/macros/s/AKfycbzHpOJ6AQcnYM9WlU3KJc5RBzwn2_EGaPrTPFJ8w7_a-vfxgebUMPn9KBpud3NoMHOi/exec",   // 留空 = 示範模式
-  COVER_IMAGE: "",      // 想換封面?填入圖片網址或 data URI,留空則使用內建香港夜景插畫
-  CURRENCY: "HK$",
-  // 公告備援:連不上伺服器時使用(正常情況以 Code.gs 的 CFG.NOTICE 為準)
-  NOTICE: { text: '今晚 12 點進行支付大更新,屆時將暫停轉賬功能及積分兌換(付款功能不受影響),敬請原諒!',
-            pausedText: '支付系統更新中:轉賬及積分兌換暫時停用,付款功能正常使用,敬請原諒!',
-            from: '2026-11-30T00:00:00+08:00', until: '' },
+      </svg>` },
+  cn: { name: '中國 · 新春', sub: '紅燈籠、祥雲與福字', vars: { '--blue': '#D5313A', '--blue-d': '#B5202B', '--blue-dd': '#7d1219', '--blue-l': '#FDECEC', '--hd1': '#C8232C', '--hd2': '#EC5B4E' }, svg: `<svg viewBox="0 0 480 250" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs>
+<linearGradient id="cn-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a0b16"/><stop offset=".5" stop-color="#b3202f"/><stop offset="1" stop-color="#f4934f"/></linearGradient>
+<radialGradient id="cn-glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffe9a8" stop-opacity=".85"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/></radialGradient>
+<g id="cn-lan"><line x1="0" y1="-70" x2="0" y2="-19" stroke="#ffd36b" stroke-width="1.5"/><rect x="-7" y="-20" width="14" height="4" rx="1" fill="#ffd36b"/><ellipse cx="0" cy="0" rx="19" ry="16" fill="#e63946"/><path d="M-9 -15Q-15 0 -9 15M9 -15Q15 0 9 15M0 -16V16" stroke="#a31621" stroke-width="1.3" fill="none"/><rect x="-7" y="15" width="14" height="4" rx="1" fill="#ffd36b"/><path d="M0 19V34M-3.5 19V30M3.5 19V30" stroke="#ffd36b" stroke-width="1.5"/></g>
+</defs>
+<rect width="480" height="250" fill="url(#cn-sky)"/>
+<circle cx="240" cy="128" r="104" fill="url(#cn-glow)"/>
+<circle cx="240" cy="128" r="46" fill="#ffd36b"/>
+<g fill="none" stroke="#ffd36b" stroke-width="2" stroke-linecap="round" opacity=".85">
+<path d="M34 156q10-16 24-6q8-14 22-4q14-6 18 8q-10 4-20-2q-8 8-22 2q-10 6-22 2z"/>
+<path d="M372 112q10-16 24-6q8-14 22-4q14-6 18 8q-10 4-20-2q-8 8-22 2q-10 6-22 2z"/>
+<path d="M150 92q8-12 18-4q6-10 16-3q10-4 13 6q-8 3-15-2q-6 6-16 1q-7 4-16 1z" opacity=".7"/>
+</g>
+<g transform="translate(240 128) rotate(45)"><rect x="-27" y="-27" width="54" height="54" fill="#b3202f" stroke="#7a1019" stroke-width="2"/><rect x="-22" y="-22" width="44" height="44" fill="none" stroke="#ffd36b" stroke-width="1.6"/></g>
+<text x="240" y="140" text-anchor="middle" font-size="38" font-weight="700" fill="#ffd36b" font-family="'PingFang HK','PingFang TC','Microsoft JhengHei','Noto Serif TC',serif">福</text>
+<use href="#cn-lan" transform="translate(62 96)"/><use href="#cn-lan" transform="translate(132 80) scale(.8)"/>
+<use href="#cn-lan" transform="translate(348 80) scale(.8)"/><use href="#cn-lan" transform="translate(418 96)"/>
+<path d="M0 250V204Q70 180 140 202T280 198T420 194T480 202V250Z" fill="#3b0912"/>
+<g fill="#240509"><path d="M240 150l24 18h-48z"/><rect x="226" y="168" width="28" height="4"/><path d="M240 168l32 20H208z"/><rect x="222" y="188" width="36" height="5"/><path d="M240 186l44 24H196z"/><rect x="214" y="210" width="52" height="40"/></g>
+<g fill="#ffd36b" opacity=".9"><rect x="228" y="218" width="6" height="12"/><rect x="246" y="218" width="6" height="12"/></g>
+</svg>` },
+  jp: { name: '日本 · 櫻花', sub: '富士山、鳥居與落櫻', vars: { '--blue': '#E0577F', '--blue-d': '#C23E66', '--blue-dd': '#8f2a49', '--blue-l': '#FDEBF1', '--hd1': '#E0577F', '--hd2': '#F59AB4' }, svg: `<svg viewBox="0 0 480 250" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs>
+<linearGradient id="jp-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbd5df"/><stop offset=".55" stop-color="#fff0e6"/><stop offset="1" stop-color="#ffe3cf"/></linearGradient>
+<linearGradient id="jp-fuji" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6f86b8"/><stop offset="1" stop-color="#a9b8d8"/></linearGradient>
+<g id="jp-bl"><circle r="4.4" fill="#ffb3c8"/><circle cx="-2.6" cy="-1.6" r="3" fill="#ffc4d4"/><circle cx="2.6" cy="-1.4" r="3" fill="#ffc4d4"/><circle r="1.3" fill="#fff0f4"/></g>
+</defs>
+<rect width="480" height="250" fill="url(#jp-sky)"/>
+<circle cx="352" cy="92" r="24" fill="#e63946" opacity=".92"/>
+<path d="M60 206L196 112Q240 92 284 112L420 206Z" fill="url(#jp-fuji)"/>
+<path d="M196 112Q240 92 284 112L268 124L254 114L240 128L226 114L212 124Z" fill="#fff"/>
+<path d="M0 206Q120 192 240 204T480 202V250H0Z" fill="#c9d6ea"/>
+<path d="M0 224Q120 212 240 222T480 220V250H0Z" fill="#aebfdc"/>
+<g fill="#d62828"><rect x="58" y="128" width="9" height="86"/><rect x="110" y="128" width="9" height="86"/><path d="M44 124Q88 110 132 124L132 134Q88 120 44 134Z"/><rect x="52" y="142" width="72" height="7"/></g>
+<path d="M480 38Q410 66 352 116Q330 138 312 142" fill="none" stroke="#6b3e2e" stroke-width="3.2" stroke-linecap="round"/>
+<path d="M420 60Q398 62 384 80M372 96Q390 104 392 122" fill="none" stroke="#6b3e2e" stroke-width="2" stroke-linecap="round"/>
+<use href="#jp-bl" transform="translate(468 44) scale(1.1)"/><use href="#jp-bl" transform="translate(448 54)"/><use href="#jp-bl" transform="translate(432 60) scale(1.2)"/>
+<use href="#jp-bl" transform="translate(414 68)"/><use href="#jp-bl" transform="translate(398 62) scale(1.1)"/><use href="#jp-bl" transform="translate(384 80) scale(1.2)"/>
+<use href="#jp-bl" transform="translate(372 96)"/><use href="#jp-bl" transform="translate(392 122) scale(1.1)"/><use href="#jp-bl" transform="translate(362 110) scale(1.2)"/>
+<use href="#jp-bl" transform="translate(346 122)"/><use href="#jp-bl" transform="translate(330 134) scale(1.1)"/><use href="#jp-bl" transform="translate(316 142)"/>
+<g fill="#ffb3c8"><ellipse cx="300" cy="150" rx="3.4" ry="1.9" transform="rotate(30 300 150)"/><ellipse cx="262" cy="170" rx="3.4" ry="1.9" transform="rotate(-20 262 170)"/><ellipse cx="226" cy="150" rx="3.4" ry="1.9" transform="rotate(50 226 150)"/><ellipse cx="190" cy="176" rx="3.4" ry="1.9" transform="rotate(10 190 176)"/><ellipse cx="330" cy="186" rx="3.4" ry="1.9" transform="rotate(-40 330 186)"/><ellipse cx="156" cy="150" rx="3.4" ry="1.9" transform="rotate(25 156 150)"/><ellipse cx="420" cy="170" rx="3.4" ry="1.9" transform="rotate(-10 420 170)"/><ellipse cx="270" cy="196" rx="3.4" ry="1.9" transform="rotate(35 270 196)"/></g>
+</svg>` },
+  eu: { name: '法國 · 黃昏', sub: '塞納河畔的鐵塔夜色', vars: { '--blue': '#5B5BD6', '--blue-d': '#4343B8', '--blue-dd': '#2b2b86', '--blue-l': '#EEEEFC', '--hd1': '#4B4BC8', '--hd2': '#7B7BE8' }, svg: `<svg viewBox="0 0 480 250" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs>
+<linearGradient id="eu-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b1450"/><stop offset=".5" stop-color="#7a3f9a"/><stop offset="1" stop-color="#f39a6b"/></linearGradient>
+<linearGradient id="eu-river" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6a3f8c"/><stop offset="1" stop-color="#1b1450"/></linearGradient>
+</defs>
+<rect width="480" height="250" fill="url(#eu-sky)"/>
+<g fill="#fff" opacity=".8"><circle cx="40" cy="52" r="1"/><circle cx="92" cy="40" r="1.1"/><circle cx="150" cy="64" r=".8"/><circle cx="330" cy="50" r="1"/><circle cx="400" cy="46" r=".9"/><circle cx="450" cy="70" r="1"/></g>
+<circle cx="118" cy="82" r="15" fill="#ffeccf" opacity=".92"/>
+<g fill="#160d38"><path d="M240 26L243 66L248 96L256 132L268 168L286 204L268 204L258 186L252 170Q240 156 228 170L222 186L212 204L194 204L212 168L224 132L232 96L237 66Z"/><rect x="226" y="132" width="28" height="5"/><rect x="233" y="96" width="14" height="4"/><rect x="236" y="66" width="8" height="3"/></g>
+<g stroke="#f7c873" stroke-width=".9" opacity=".75" fill="none"><path d="M231 98L249 134M249 98L231 134M224 134L256 170M256 134L224 170"/></g>
+<g fill="#ffd98a"><circle cx="240" cy="40" r="1.5"/><circle cx="240" cy="94" r="1.4"/><circle cx="240" cy="130" r="1.4"/><circle cx="228" cy="168" r="1.4"/><circle cx="252" cy="168" r="1.4"/></g>
+<g fill="#1b1040"><path d="M0 204V180l12-8h26l8 8v24z"/><path d="M50 204V170l14-9h28l8 9v34z"/><path d="M110 204V184l10-7h22l8 7v20z"/><path d="M300 204V176l12-9h28l8 9v28z"/><path d="M356 204V184l10-7h24l8 7v20z"/><path d="M414 204V172l14-9h26l8 9v32z"/></g>
+<g fill="#ffd98a" opacity=".8"><rect x="14" y="186" width="4" height="6"/><rect x="26" y="186" width="4" height="6"/><rect x="64" y="176" width="4" height="6"/><rect x="78" y="176" width="4" height="6"/><rect x="316" y="182" width="4" height="6"/><rect x="330" y="182" width="4" height="6"/><rect x="428" y="178" width="4" height="6"/><rect x="442" y="178" width="4" height="6"/><rect x="370" y="190" width="4" height="6"/></g>
+<rect y="204" width="480" height="46" fill="url(#eu-river)"/>
+<g stroke="#f7c873" stroke-linecap="round" opacity=".35"><line x1="240" y1="208" x2="240" y2="240" stroke-width="3"/><line x1="228" y1="210" x2="228" y2="232" stroke-width="2"/><line x1="252" y1="210" x2="252" y2="232" stroke-width="2"/><line x1="320" y1="210" x2="320" y2="236" stroke-width="2.4"/><line x1="74" y1="210" x2="74" y2="234" stroke-width="2.4"/></g>
+<g fill="none" stroke="#fff" stroke-width="1" opacity=".14"><path d="M0 220q20-4 40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0"/><path d="M0 236q25-4 50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0"/></g>
+</svg>` },
+  ar: { name: '阿拉伯 · 沙漠夜', sub: '清真寺、新月與沙丘', vars: { '--blue': '#0E8A7D', '--blue-d': '#0A6E64', '--blue-dd': '#064b44', '--blue-l': '#E3F5F2', '--hd1': '#0B7A6E', '--hd2': '#19A897' }, svg: `<svg viewBox="0 0 480 250" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs>
+<linearGradient id="ar-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#07202e"/><stop offset=".6" stop-color="#0f5560"/><stop offset="1" stop-color="#e0a24a"/></linearGradient>
+<mask id="ar-cres"><rect width="480" height="250" fill="#fff"/><circle cx="390" cy="70" r="27" fill="#000"/></mask>
+</defs>
+<rect width="480" height="250" fill="url(#ar-sky)"/>
+<g fill="#fff" opacity=".85"><circle cx="40" cy="56" r="1.1"/><circle cx="96" cy="76" r="1"/><circle cx="150" cy="50" r="1.2"/><circle cx="304" cy="60" r="1"/><circle cx="440" cy="110" r="1.1"/><circle cx="330" cy="96" r=".9"/><circle cx="64" cy="112" r=".9"/></g>
+<circle cx="378" cy="76" r="31" fill="#ffe7a8" mask="url(#ar-cres)"/>
+<path d="M0 206Q90 176 190 200T400 196T480 188V250H0Z" fill="#d9a55a"/>
+<path d="M0 226Q120 200 250 224T480 214V250H0Z" fill="#b9823c"/>
+<g fill="#10303c"><path d="M196 178Q240 100 284 178Z"/><rect x="238" y="92" width="4" height="14"/><path d="M240 80q4 6 0 12q-4-6 0-12z"/><rect x="190" y="176" width="100" height="28"/><rect x="160" y="112" width="12" height="92"/><path d="M158 112L166 90L174 112Z"/><rect x="308" y="112" width="12" height="92"/><path d="M306 112L314 90L322 112Z"/><rect x="156" y="150" width="20" height="4"/><rect x="304" y="150" width="20" height="4"/></g>
+<g fill="#ffd36b"><path d="M231 204v-14q9-13 18 0v14z"/><rect x="200" y="186" width="8" height="14" rx="4"/><rect x="272" y="186" width="8" height="14" rx="4"/><circle cx="166" cy="128" r="2"/><circle cx="314" cy="128" r="2"/></g>
+<path d="M70 214Q78 172 66 140" stroke="#2b1f14" stroke-width="4" fill="none" stroke-linecap="round"/>
+<g fill="#143d2c"><path d="M66 140q-28-2-42 16q22-10 42-16z"/><path d="M66 140q-12-22-34-20q20 4 34 20z"/><path d="M66 140q8-24 32-24q-18 6-32 24z"/><path d="M66 140q26-4 40 12q-20-8-40-12z"/></g>
+</svg>` },
 };
-const DEMO = !/^https:\/\/script\.google\.com\//.test(CONFIG.API_URL);
-const PHONE_RE = /^[2-9]\d{7}$/;
-
-/* ═══════════════ 鎖定縮放(手機) ═══════════════ */
-['gesturestart', 'gesturechange', 'gestureend'].forEach(ev => document.addEventListener(ev, e => e.preventDefault()));
-document.addEventListener('touchmove', e => { if (e.touches.length > 1 || (e.scale && e.scale !== 1)) e.preventDefault(); }, { passive: false });
-document.addEventListener('wheel', e => { if (e.ctrlKey) e.preventDefault(); }, { passive: false });
-try { if (screen.orientation && screen.orientation.lock) screen.orientation.lock('portrait').catch(() => {}); } catch (e) {}
-
-/* ═══════════════ 工具 ═══════════════ */
-const $ = s => document.querySelector(s);
-const sleep = ms => new Promise(r => setTimeout(r, ms));
-const mkErr = (code, msg) => { const e = new Error(msg); e.code = code; return e; };
-const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const ls = {
-  get(k) { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } },
-  set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} },
-  del(k) { try { localStorage.removeItem(k); } catch (e) {} },
-};
-const fmt = c => (Math.abs(c) / 100).toLocaleString('en-HK', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-const money = c => (c < 0 ? '-' : '') + CONFIG.CURRENCY + fmt(c);
-const group = s => s.replace(/(\d{4})(?=\d)/g, '$1 ');
-const uid = () => (window.crypto && crypto.randomUUID) ? crypto.randomUUID().replace(/-/g, '').slice(0, 20) : String(Date.now()) + Math.random().toString(36).slice(2, 8);
-const firstChar = s => Array.from(String(s || '').trim())[0] || '?';
-const cleanName = s => String(s || '').replace(/[\u0000-\u001f\u007f<>]/g, '').replace(/\s+/g, ' ').trim();
-const nameOk = s => { const n = Array.from(s).length; return n >= 1 && n <= 12; };
-const state = { token: ls.get('epay.token'), phone: ls.get('epay.phone'), name: '', balance: 0, points: 0, tx: [], hide: ls.get('epay.hide') === '1', needPin: false };
+let theme = ls.get('epay.theme');
+if (!THEMES[theme]) theme = 'hk';
 
 let toastT;
 function toast(msg) {
@@ -872,11 +1055,11 @@ const demo = {
   now() { return new Date().toLocaleString('sv-SE').slice(0, 19); },
   user(t) { const u = this.db.u[t]; if (!u) this.fail('AUTH', '登入已過期,請重新登入'); return u; },
   mask(n) { const a = Array.from(n || ''); return a.length ? '*' + a.slice(1).join('') : '用戶'; },
-  gen(type, phone) {
+  gen(type, phone, extra) {
     for (const k in this.codes) if (this.codes[k].phone === phone && this.codes[k].type === type) delete this.codes[k];
     const code = (type === 'pay' ? '82' : '81') + this.rnd(16);
     const ttl = type === 'pay' ? 30 : 300;
-    this.codes[code] = { type, phone, exp: Date.now() + (ttl + 5) * 1000 };
+    this.codes[code] = Object.assign({ type, phone, exp: Date.now() + (ttl + 5) * 1000 }, extra || {});
     return { code, ttl };
   },
   async call(a, d) {
@@ -901,13 +1084,15 @@ const demo = {
         const t = this.rnd(12); this.pt[d.token] = { t, exp: Date.now() + 300000 };
         return { ok: true, payToken: t, ttl: 300 };
       }
-      case 'me': { const u = this.user(d.token); return { ok: true, phone: d.token, name: u.name || '', needName: !u.name, balance: u.balance, needPin: !u.pin, points: u.points || 0, bio: false, tx: u.tx.slice(0, 30) }; }
+      case 'me': { const u = this.user(d.token); return { ok: true, phone: d.token, name: u.name || '', needName: !u.name, balance: u.balance, needPin: !u.pin, points: u.points || 0, bio: false, nopin: !!u.nopin, tx: u.tx.slice(0, 30) }; }
       case 'code.topup': { const u = this.user(d.token); if (!u.pin) this.fail('NEED_PIN', '請先設定支付密碼'); return { ok: true, ...this.gen('topup', d.token) }; }
       case 'code.pay': {
-        this.user(d.token);
+        const u = this.user(d.token);
         const p = this.pt[d.token];
-        if (!p || p.t !== d.payToken || p.exp < Date.now()) this.fail('PIN_REQUIRED', '請輸入支付密碼');
-        return { ok: true, ...this.gen('pay', d.token) };
+        const tokenOk = p && p.t === d.payToken && p.exp > Date.now();
+        let limit = 500000;
+        if (!tokenOk) { if (d.nopin && u.nopin) limit = 20000; else this.fail('PIN_REQUIRED', '請輸入支付密碼'); }
+        return { ok: true, limit, points: u.points || 0, ...this.gen('pay', d.token, { limit, usePts: !!d.usePoints }) };
       }
       case 'code.status': { const r = this.results[d.code]; return { ok: true, used: !!r && r.phone === d.token, result: r }; }
       case 'points.history': { const u = this.user(d.token); return { ok: true, points: u.points || 0, list: (u.plog || []).slice(0, 30) }; }
@@ -920,6 +1105,13 @@ const demo = {
         (u.plog = u.plog || []).unshift({ time: this.now(), type: 'redeem', points: -d.points, balance: u.points, note: '' });
         this.save();
         return { ok: true, points: d.points, amount: d.points, balance: u.balance, pointsTotal: u.points, time: this.now() };
+      }
+      case 'nopin.enable': { const u = this.user(d.token); if (u.pin !== d.pin) this.fail('PIN_WRONG', '支付密碼不正確'); u.nopin = 1; this.save(); return { ok: true }; }
+      case 'nopin.disable': { const u = this.user(d.token); u.nopin = 0; this.save(); return { ok: true }; }
+      case 'transfer.contacts': {
+        const u = this.user(d.token), seen = {}, list = [];
+        u.tx.forEach(t => { if (t.type === 'transfer_out' && t.peer && !seen[t.peer] && db.u[t.peer] && list.length < 8) { seen[t.peer] = 1; list.push({ phone: t.peer, name: this.mask(db.u[t.peer].name), phoneMasked: '****' + t.peer.slice(-4) }); } });
+        return { ok: true, list };
       }
       case 'transfer.lookup': {
         this.user(d.token);
@@ -936,7 +1128,7 @@ const demo = {
         if (u.balance < d.amount) this.fail('NO_FUNDS', '餘額不足');
         u.balance -= d.amount; t.balance += d.amount;
         const time = this.now();
-        u.tx.unshift({ time, type: 'transfer_out', amount: -d.amount, balance: u.balance, ref: d.ref, note: t.name || '用戶', remark: d.remark || '' });
+        u.tx.unshift({ time, type: 'transfer_out', amount: -d.amount, balance: u.balance, ref: d.ref, note: t.name || '用戶', remark: d.remark || '', peer: d.to });
         t.tx.unshift({ time, type: 'transfer_in', amount: d.amount, balance: t.balance, ref: d.ref, note: u.name || '用戶', remark: d.remark || '' });
         this.save();
         return { ok: true, amount: d.amount, balance: u.balance, toName: this.mask(t.name), toPhoneMasked: '****' + d.to.slice(-4), remark: d.remark || '', time };
@@ -948,15 +1140,20 @@ const demo = {
     const phone = state.phone;
     const k = Object.keys(this.codes).find(k => this.codes[k].phone === phone && this.codes[k].type === type && this.codes[k].exp > Date.now());
     if (!k) return toast(type === 'pay' ? '請先打開「付款」條碼' : '請先打開「入錢」條碼');
-    const u = this.db.u[phone];
-    let pts = 0;
+    const c = this.codes[k], u = this.db.u[phone];
+    let pts = 0, discount = 0, used = 0, paid = amt;
     if (type === 'pay') {
-      if (u.balance < amt) return toast('餘額不足');
-      u.balance -= amt; pts = Math.floor(amt / 100); u.points = (u.points || 0) + pts;
-      (u.plog = u.plog || []).unshift({ time: this.now(), type: 'earn', points: pts, balance: u.points, note: '示範收銀機' });
+      if (c.limit && amt > c.limit) return toast('超過小額免密額度 HK$' + c.limit / 100 + ',請輸入支付密碼');
+      if (c.usePts) { const d = Math.min(Math.floor((u.points || 0) / 1000), Math.floor(amt / 100)); discount = d * 100; used = d * 1000; }
+      paid = amt - discount;
+      if (u.balance < paid) return toast('餘額不足');
+      u.balance -= paid; pts = Math.floor(paid / 100); u.points = (u.points || 0) - used + pts;
+      const log = (u.plog = u.plog || []);
+      if (used) log.unshift({ time: this.now(), type: 'use', points: -used, balance: u.points, note: '付款抵扣 HK$' + discount / 100 });
+      if (pts) log.unshift({ time: this.now(), type: 'earn', points: pts, balance: u.points, note: '示範收銀機' });
     } else u.balance += amt;
-    u.tx.unshift({ time: this.now(), type, amount: type === 'pay' ? -amt : amt, balance: u.balance, ref: '', note: '', remark: '' });
-    this.results[k] = { kind: type, phone, amount: amt, balance: u.balance, time: this.now(), shop: '示範收銀機', points: pts, pointsTotal: u.points || 0 };
+    u.tx.unshift({ time: this.now(), type, amount: type === 'pay' ? -paid : amt, balance: u.balance, ref: '', note: '', remark: discount ? 'A Point 抵扣 HK$' + discount / 100 : '' });
+    this.results[k] = { kind: type, phone, amount: amt, paid, discount, pointsUsed: used, balance: u.balance, time: this.now(), shop: '示範收銀機', points: pts, pointsTotal: u.points || 0 };
     delete this.codes[k]; this.save();
   },
 };
@@ -1004,6 +1201,7 @@ function show(id) {
   if (TABS.includes(id)) { lastTab = id; document.querySelectorAll('#tabbar [data-tab]').forEach(b => b.classList.toggle('on', b.dataset.tab === id)); }
   if (id !== 'pg-pay') Pay.stop();
   if (id !== 'pg-topup') Topup.stop();
+  if (id !== 'pg-scan') Scan.stop();
   const el = $('#' + real); if (el) el.scrollTop = 0;
 }
 function openPage(id) {                       // 從首頁進入整頁:加一筆瀏覽記錄,手機「返回」會回到首頁
@@ -1122,7 +1320,7 @@ function startAuto() {
   autoT = setInterval(() => { if (!document.hidden && TABS.includes(current) && !document.querySelector('.sheet.on')) refresh(); }, 20000);
 }
 function stopAuto() { clearInterval(autoT); }
-function enterHome() { activePad = null; show('home'); startAuto(); refresh(); }
+function enterHome() { activePad = null; show('home'); startAuto(); refresh(); runPendingQR(); }
 
 function renderWho() { $('#hd-hi').textContent = '你好,' + (state.name || '用戶'); $('#hd-av').textContent = firstChar(state.name); $('#me-av').textContent = firstChar(state.name); $('#me-name').textContent = state.name; }
 function renderBalance() {
@@ -1168,9 +1366,9 @@ function renderBills() {
 function applyMe(r) {
   state.balance = r.balance; state.name = r.name || state.name; state.phone = r.phone || state.phone;
   $('#me-phone').textContent = '+852 ' + r.phone; $('#me-name').textContent = state.name;
-  state.points = r.points || 0;
+  state.points = r.points || 0; state.nopin = !!r.nopin;
   if (!r.bio && bioStore()) Bio.clear();              // 伺服器已撤銷(例如改了支付密碼)
-  renderWho(); renderBalance(); renderPts(); updateBioRow(); renderTx(r.tx || []);
+  renderWho(); renderBalance(); renderPts(); updateBioRow(); updateNopinRow(); renderTx(r.tx || []);
 }
 async function refresh() {
   try {
@@ -1245,18 +1443,41 @@ const Topup = {
 const payPad = makePad($('#pay-pad'));
 const RING = 119.4;
 const Pay = {
-  on: false, token: null, tokenExp: 0, code: null, exp: 0, ttl: 30, done: false, busy: false,
-  open() {
-    this.stop(); this.on = true; this.done = false;
+  on: false, mode: 'pin', token: null, tokenExp: 0, code: null, exp: 0, ttl: 30, done: false, busy: false, again: false, usePts: false,
+  open(usePts) {
+    this.stop(); this.on = true; this.done = false; this.usePts = !!usePts && state.points >= 1000;
     openPage('pg-pay');
-    this.lock();
-    if (Bio.ready()) this.tryBio();             // 點擊「付款」的同一次操作內直接喚起 Face ID
+    if (state.nopin) this.startNoPin();                 // 已開啟小額免密:直接顯示付款碼(單筆 ≤ HK$200)
+    else { this.lock(); if (Bio.ready()) this.tryBio(); }
+  },
+  startNoPin() {
+    this.mode = 'nopin'; this.token = null; activePad = null;
+    $('#pay-lock').hidden = true; $('#pay-code').hidden = false;
+    this.showOpts(); this.start();
   },
   lock(msg) {
-    clearInterval(this.poll); clearInterval(this.tm); this.code = null; this.token = null;
+    clearInterval(this.poll); clearInterval(this.tm); this.code = null; this.token = null; this.mode = 'pin';
     $('#pay-lock').hidden = false; $('#pay-code').hidden = true; $('#pay-err').textContent = msg || '';
     payPad.reset(); activePad = payPad;
     $('#pay-bio').hidden = !Bio.ready();
+  },
+  showOpts() {
+    $('#pn-row').hidden = this.mode !== 'nopin';
+    const ok = state.points >= 1000, sw = $('#pp-sw'), on = ok && this.usePts;
+    sw.disabled = !ok; sw.classList.toggle('on', on); sw.setAttribute('aria-checked', String(on));
+    $('#pp-sub').textContent = ok ? `可用 ${fmtInt(state.points)} 積分 · 每 1,000 積分抵扣 HK$1` : `積分不足 1,000(目前 ${fmtInt(state.points)})`;
+    $('#pay-bal').textContent = money(state.balance);
+  },
+  toggle() {                                           // 選擇用 A Point 抵扣:條碼會立即換成帶抵扣標記的新碼
+    if (state.points < 1000 || !this.on) return;
+    this.usePts = !this.usePts; this.showOpts(); this.gen();
+  },
+  async start() {
+    await this.gen();
+    if (!this.on || !(this.token || this.mode === 'nopin')) return;
+    clearInterval(this.poll); clearInterval(this.tm);
+    this.poll = setInterval(() => this.check(), 2000);
+    this.tm = setInterval(() => this.tick(), 250);
   },
   async tryBio() {
     try {
@@ -1269,31 +1490,33 @@ const Pay = {
     }
   },
   async unlocked(r) {
-    this.token = r.payToken; this.tokenExp = Date.now() + r.ttl * 1000; activePad = null;
+    this.mode = 'pin'; this.token = r.payToken; this.tokenExp = Date.now() + r.ttl * 1000; activePad = null;
     $('#pay-lock').hidden = true; $('#pay-code').hidden = false;
-    $('#pay-bal').textContent = money(state.balance);
-    await this.gen();
-    if (!this.on || !this.token) return;
-    this.poll = setInterval(() => this.check(), 2000);
-    this.tm = setInterval(() => this.tick(), 250);
+    this.showOpts(); await this.start();
   },
   async gen() {
-    if (this.busy) return;
+    if (this.busy) { this.again = true; return; }
     this.busy = true;
     try {
-      const r = await api('code.pay', { payToken: this.token });
+      const body = this.token ? { payToken: this.token } : { nopin: true };
+      body.usePoints = this.usePts;
+      const r = await api('code.pay', body);
       if (!this.on) return;
       this.code = r.code; this.ttl = r.ttl; this.exp = Date.now() + r.ttl * 1000;
       drawBarcode($('#pay-bc'), r.code); $('#pay-digits').textContent = group(r.code);
     } catch (e) {
-      if (e.code === 'PIN_REQUIRED') this.lock('為保障安全,請重新輸入支付密碼');
+      if (e.code === 'PIN_REQUIRED') { if (this.mode === 'nopin') { state.nopin = false; updateNopinRow(); } this.lock('為保障安全,請重新輸入支付密碼'); }
       else if (e.code === 'AUTH') logout();
       else toast(e.message);
-    } finally { this.busy = false; }
+    } finally {
+      this.busy = false;
+      if (this.again) { this.again = false; this.gen(); }
+    }
   },
   tick() {
-    if (!this.on || !this.token) return;
-    if (Date.now() > this.tokenExp) { this.lock('為保障安全,請重新輸入支付密碼'); return; }
+    if (!this.on) return;
+    if (this.token && Date.now() > this.tokenExp) { this.lock('為保障安全,請重新輸入支付密碼'); return; }
+    if (!this.token && this.mode !== 'nopin') return;
     const left = Math.max(0, this.exp - Date.now());
     $('#pay-ring').style.strokeDashoffset = String(RING * (1 - left / (this.ttl * 1000)));
     $('#pay-sec').textContent = String(Math.ceil(left / 1000));
@@ -1305,9 +1528,13 @@ const Pay = {
       const r = await api('code.status', { code: this.code });
       if (r.used && !this.done) {                       // 被掃描:舊碼已作廢,進入「付款成功」整頁
         this.done = true; const res = r.result; this.stop();
-        state.balance = res.balance; if (res.pointsTotal != null) { state.points = res.pointsTotal; renderPts(); }
-        showSuccess({ kind: 'pay', title: '付款成功', amount: '-' + money(res.amount),
-          rows: [['收款方', res.shop || '店內收銀機'], ['獲得積分', res.points > 0 ? '+' + res.points + ' A Point' : ''], ['時間', res.time], ['目前餘額', money(res.balance)]] });
+        state.balance = res.balance;
+        if (res.pointsTotal != null) { state.points = res.pointsTotal; renderPts(); }
+        const disc = res.discount > 0;
+        showSuccess({ kind: 'pay', title: '付款成功', amount: '-' + money(res.paid != null ? res.paid : res.amount),
+          rows: [['收款方', res.shop || '店內收銀機'], ['商品金額', disc ? money(res.amount) : ''],
+                 ['A Point 抵扣', disc ? `-${money(res.discount)}(${fmtInt(res.pointsUsed)} 積分)` : ''],
+                 ['獲得積分', res.points > 0 ? '+' + fmtInt(res.points) + ' A Point' : ''], ['時間', res.time], ['目前餘額', money(res.balance)]] });
       }
     } catch (e) { /* 暫時失敗,下次再查 */ }
   },
@@ -1328,9 +1555,9 @@ document.addEventListener('visibilitychange', () => { if (document.hidden && Pay
 const trPad = makePad($('#tr-pad'));
 const Tr = {
   n: 1, ref: null, to: null, name: '', amt: 0, remark: '',
-  open() { if (Notice.guard()) return; this.reset(); openPage('pg-transfer'); },
+  open() { if (Notice.guard()) return; this.reset(); openPage('pg-transfer'); this.loadContacts(); },
   reset() {
-    this.ref = uid(); this.to = null; this.amt = 0; this.remark = '';
+    this.ref = uid(); this.to = null; this.amt = 0; this.remark = ''; this.preset = null; $('#tr-amt').readOnly = false;
     $('#tr-phone').value = ''; $('#tr-amt').value = ''; $('#tr-remark').value = '';
     ['#tr-err1', '#tr-err2', '#tr-err3'].forEach(s => { $(s).textContent = ''; });
     this.stage(1);
@@ -1343,6 +1570,22 @@ const Tr = {
     if (n === 3) trPad.reset();
   },
   back() { if (this.n === 1) closePage(); else this.stage(this.n - 1); },
+  async loadContacts() {
+    $('#tr-recent').hidden = true;
+    try {
+      const r = await api('transfer.contacts');
+      if (!r.list || !r.list.length) return;
+      $('#tr-recent-list').innerHTML = r.list.map(c => `<button class="rc" type="button" data-p="${esc(c.phone)}"><div class="avatar">${esc(firstChar(String(c.name).replace(/^\*/, '') || '?'))}</div><span>${esc(c.name)}</span><small class="num">${esc(c.phoneMasked)}</small></button>`).join('');
+      $('#tr-recent').hidden = false;
+    } catch (e) { /* 沒有最近聯絡人也不影響轉賬 */ }
+  },
+  pick(phone) { $('#tr-phone').value = phone; this.next(); },
+  fromQR(q) {                                            // 掃描收款碼:帶出收款人(及固定金額)
+    if (Notice.guard()) return;
+    this.reset(); this.preset = q;
+    if (current === 'pg-scan') show('pg-transfer'); else openPage('pg-transfer');
+    $('#tr-phone').value = q.to; this.next();
+  },
   async next() {
     const err = m => { $('#tr-err1').textContent = m; };
     const phone = $('#tr-phone').value.trim();
@@ -1355,7 +1598,11 @@ const Tr = {
       $('#tr-av').textContent = firstChar(r.name === '*' ? '?' : r.name.replace(/^\*/, '') || '?');
       $('#tr-name').textContent = r.name; $('#tr-who').textContent = '+852 ' + r.phoneMasked;
       $('#tr-avail').textContent = '可用餘額 ' + money(state.balance);
-      this.stage(2); setTimeout(() => $('#tr-amt').focus(), 150);
+      this.stage(2);
+      const q = this.preset; this.preset = null;
+      if (q && q.a > 0) { $('#tr-amt').value = (q.a / 100).toFixed(2); $('#tr-amt').readOnly = true; }
+      if (q && q.n) $('#tr-remark').value = q.n;
+      if (!(q && q.a > 0)) setTimeout(() => $('#tr-amt').focus(), 150);
     } catch (e) { err(e.message); if (e.code === 'AUTH') logout(); }
     finally { btn.disabled = false; }
   },
@@ -1509,71 +1756,191 @@ lkPad.onDone = async pin => {
   catch (e) { $('#lk-err').textContent = e.message; lkPad.shake(); lkPad.reset(); if (e.code === 'AUTH') logout(); }
 };
 
-/* ═══════════════ A Point 積分 ═══════════════ */
+/* ═══════════════ A Point 積分(只能在付款時選擇抵扣) ═══════════════ */
 const fmtInt = n => Number(n || 0).toLocaleString('en-HK');
 function renderPts() { ['#pts-n', '#pts-big', '#me-pts'].forEach(id => { $(id).textContent = fmtInt(state.points); }); }
-const ptsPad = makePad($('#pts-pad'));
 const Pts = {
-  n: 1, ref: null, amt: 0,
-  async open() { this.ref = uid(); this.stage(1); openPage('pg-points'); renderPts(); await this.load(); },
+  async open() { openPage('pg-points'); renderPts(); await this.load(); },
   async load() {
     try {
       const r = await api('points.history');
       state.points = r.points; renderPts();
       $('#pts-list').innerHTML = (r.list || []).length ? r.list.map(t => {
-        const earn = t.points > 0;
+        const earn = t.points > 0, use = t.type === 'use';
+        const title = earn ? '店內消費獲得積分' : use ? 'A Point 付款抵扣' : '積分兌換(舊制)';
         return `<div class="tx"><div class="dot ${earn ? 'in' : 'out'}">${earn ? '★' : '⇄'}</div>
-          <div class="mid"><div class="t">${earn ? '店內消費獲得積分' : '兌換成 E Pay 餘額'}</div><div class="s num">${esc(String(t.time).slice(5, 16))}${t.note && earn ? ' · ' + esc(t.note) : ''}</div></div>
+          <div class="mid"><div class="t">${title}</div><div class="s num">${esc(String(t.time).slice(5, 16))}${t.note ? ' · ' + esc(t.note) : ''}</div></div>
           <div class="a num ${earn ? 'in' : ''}">${earn ? '+' : '-'}${fmtInt(Math.abs(t.points))}</div></div>`;
       }).join('') : '<div class="empty">暫時沒有積分紀錄<br>在店內以 E Pay 付款即可獲得積分</div>';
     } catch (e) { toast(e.message); if (e.code === 'AUTH') logout(); }
   },
-  stage(n) {
-    this.n = n;
-    [1, 2, 3].forEach(i => { $('#pts-s' + i).hidden = i !== n; });
-    activePad = n === 3 ? ptsPad : null;
-    if (n === 3) { ptsPad.reset(); $('#pts-err3').textContent = ''; }
-  },
-  back() { if (this.n === 1) closePage(); else this.stage(this.n - 1); },
-  start() {
-    if (Notice.guard()) return;
-    if (state.points < 100) return toast('積分不足 100,暫時未能兌換');
-    const max = Math.floor(state.points / 100) * 100;
-    $('#pts-chips').innerHTML = [100, 500, 1000].filter(v => v < max).concat([max]).map(v => `<button type="button" data-v="${v}">${v === max ? '全部 ' : ''}${fmtInt(v)}</button>`).join('');
-    $('#pts-amt').value = ''; $('#pts-err2').textContent = ''; $('#pts-val').textContent = '可兌換最多 ' + fmtInt(max) + ' 積分(' + money(max) + ')';
-    this.stage(2);
-  },
-  next() {
-    const err = m => { $('#pts-err2').textContent = m; };
-    const v = $('#pts-amt').value.trim();
-    if (!/^\d+$/.test(v)) return err('請輸入兌換積分');
-    const n = parseInt(v, 10);
-    if (n < 100 || n % 100 !== 0) return err('兌換積分須為 100 的倍數');
-    if (n > state.points) return err('積分不足');
-    err(''); this.amt = n;
-    $('#pts-summary').textContent = `兌換 ${fmtInt(n)} 積分 → ${money(n)}`;
-    document.activeElement && document.activeElement.blur();
-    this.stage(3);
-    $('#pts-bio').hidden = !Bio.ready();
-    if (Bio.ready()) this.tryBio();
-  },
-  async send(auth) {
-    try {
-      const r = await api('points.redeem', { points: this.amt, ref: this.ref, ...auth });
-      state.balance = r.balance; state.points = r.pointsTotal; renderPts();
-      showSuccess({ kind: 'points', title: '兌換成功', amount: '+' + money(r.amount),
-        rows: [['兌換積分', '-' + fmtInt(r.points)], ['剩餘積分', fmtInt(r.pointsTotal)], ['時間', r.time], ['目前餘額', money(r.balance)]] });
-    } catch (e) {
-      $('#pts-err3').textContent = e.message; ptsPad.shake(); ptsPad.reset();
-      if (e.code === 'AUTH') logout();
-      else if (e.code === 'BIO_INVALID') { Bio.clear(); updateBioRow(); $('#pts-bio').hidden = true; }
-      else if (['NO_POINTS', 'POINTS', 'LIMIT'].includes(e.code)) { $('#pts-err2').textContent = e.message; this.stage(2); }
-    }
-  },
-  async tryBio() { try { const key = await Bio.verify(); await this.send({ bio: key }); } catch (e) { /* 取消 */ } },
 };
-ptsPad.onDone = async pin => Pts.send({ pin: await kdfPin(pin, state.phone) });
-$('#pts-amt').addEventListener('input', e => { e.target.value = e.target.value.replace(/\D/g, '').slice(0, 7); });
+
+/* ═══════════════ 界面主題(不同文化背景) ═══════════════ */
+function renderCover() {
+  const t = THEMES[theme];
+  $('#cover').innerHTML = (CONFIG.COVER_IMAGE ? `<img alt="" src="${esc(CONFIG.COVER_IMAGE)}">` : t.svg) +
+    `<div class="txt"><b>${esc(t.name)}</b><span>E Pay 電子錢包</span></div>`;
+}
+function renderThemeList() {
+  const box = $('#th-list');
+  box.innerHTML = Object.keys(THEMES).map(k => `<button class="th-card ${k === theme ? 'on' : ''}" type="button" data-k="${k}">
+    <div class="th-art">${THEMES[k].svg}</div><div class="th-info"><b>${esc(THEMES[k].name)}</b><span>${esc(THEMES[k].sub)}</span></div><i class="th-ck"></i></button>`).join('');
+}
+function applyTheme(k) {
+  if (!THEMES[k]) k = 'hk';
+  theme = k; ls.set('epay.theme', k);
+  const root = document.documentElement.style, v = THEMES[k].vars;
+  Object.keys(v).forEach(p => root.setProperty(p, v[p]));
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute('content', v['--hd1']);
+  renderCover(); renderThemeList();
+  $('#me-theme-v').textContent = THEMES[k].name + ' ›';
+}
+
+/* ═══════════════ 小額免密支付 ═══════════════ */
+function updateNopinRow() { $('#me-nopin').textContent = state.nopin ? '關閉' : '啟用'; }
+
+/* ═══════════════ 二維碼:收款碼 / 掃一掃 ═══════════════ */
+function loadScript(urls) {
+  return new Promise((res, rej) => {
+    let i = 0;
+    const next = () => {
+      if (i >= urls.length) return rej(new Error('元件載入失敗,請檢查網絡'));
+      const s = document.createElement('script');
+      s.src = urls[i++]; s.onload = () => res(); s.onerror = () => { s.remove(); next(); };
+      document.head.appendChild(s);
+    };
+    next();
+  });
+}
+const needQR = () => window.qrcode ? Promise.resolve() : loadScript(['https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js', 'https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js']);
+const needJsQR = () => window.jsQR ? Promise.resolve() : loadScript(['https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js', 'https://cdnjs.cloudflare.com/ajax/libs/jsQR/1.4.0/jsQR.min.js']);
+function drawQR(svg, text) {
+  const qr = qrcode(0, 'M'); qr.addData(text); qr.make();
+  const n = qr.getModuleCount(), m = 2;
+  let d = '';
+  for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (qr.isDark(r, c)) d += `M${c + m} ${r + m}h1v1h-1z`;
+  svg.setAttribute('viewBox', `0 0 ${n + m * 2} ${n + m * 2}`);
+  svg.innerHTML = `<rect width="${n + m * 2}" height="${n + m * 2}" fill="#fff"/><path d="${d}" fill="#000"/>`;
+}
+// 收款碼內容 = 連結 + #to=電話(&a=金額(分))(&n=備註)。用手機相機掃描會打開此頁面,E Pay「掃一掃」則直接進入轉賬
+const qrBase = () => /^https?:$/.test(location.protocol) ? location.href.split('#')[0] : 'https://epay.app/';
+const qrPayload = (phone, cents, note) => qrBase() + '#to=' + phone + (cents > 0 ? '&a=' + cents : '') + (note ? '&n=' + encodeURIComponent(note) : '');
+function parseQR(text) {
+  const t = String(text);
+  const m = t.match(/[#?&]to=(\d{8})(?:&|$)/) || t.match(/^epay:(\d{8})$/);
+  if (!m || !PHONE_RE.test(m[1])) return null;
+  const a = t.match(/[#?&]a=(\d{1,7})(?:&|$)/), n = t.match(/[#?&]n=([^&#]*)/);
+  let note = ''; try { note = n ? decodeURIComponent(n[1]).slice(0, 20) : ''; } catch (e) {}
+  return { to: m[1], a: a ? parseInt(a[1], 10) : 0, n: note };
+}
+let pendingQR = null;
+function parseHash() {
+  const q = parseQR(location.hash || '');
+  if (!q) return;
+  pendingQR = q;
+  try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+}
+function runPendingQR() { if (!pendingQR) return; const q = pendingQR; pendingQR = null; setTimeout(() => Tr.fromQR(q), 300); }
+
+const Recv = {
+  a: 0, n: '',
+  open() { this.a = 0; this.n = ''; openPage('pg-recv'); this.render(); },
+  async render() {
+    $('#rv-av').textContent = firstChar(state.name); $('#rv-name').textContent = state.name || '我'; $('#rv-phone').textContent = '+852 ' + state.phone;
+    const has = this.a > 0;
+    $('#rv-amt').hidden = !has; $('#rv-amt').textContent = has ? money(this.a) + (this.n ? ' · ' + this.n : '') : '';
+    $('#rv-set').textContent = has ? '修改金額' : '設置金額';
+    $('#rv-tip').textContent = has ? '此收款碼已設置固定金額,對方掃描後會直接帶出金額' : '請對方打開 E Pay「掃一掃」掃描此二維碼,即可向你轉賬';
+    try { await needQR(); drawQR($('#rv-qr'), qrPayload(state.phone, this.a, this.n)); } catch (e) { toast(e.message); }
+  },
+  openSet() { $('#rv-a').value = this.a ? (this.a / 100).toFixed(2) : ''; $('#rv-n').value = this.n; $('#rv-err').textContent = ''; openSheet('sheet-recv'); },
+  apply() {
+    const v = $('#rv-a').value.trim();
+    if (!/^\d+(\.\d{1,2})?$/.test(v) || parseFloat(v) <= 0) { $('#rv-err').textContent = '請輸入正確的金額'; return; }
+    const c = Math.round(parseFloat(v) * 100);
+    if (c > 500000) { $('#rv-err').textContent = '單筆上限為 HK$5,000'; return; }
+    this.a = c; this.n = cleanName($('#rv-n').value).slice(0, 20);
+    closeSheet('sheet-recv'); this.render();
+  },
+  clear() { this.a = 0; this.n = ''; closeSheet('sheet-recv'); this.render(); },
+  async copy() {
+    const text = qrPayload(state.phone, this.a, this.n);
+    try { await navigator.clipboard.writeText(text); toast('已複製收款連結'); } catch (e) { toast('此瀏覽器未能複製,請長按二維碼截圖分享'); }
+  },
+};
+
+const Scan = {
+  on: false, stream: null, det: null,
+  async open() {
+    this.stop(); openPage('pg-scan'); this.on = true;
+    const v = $('#sc-video');
+    try {
+      this.stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' } }, audio: false });
+      if (!this.on) { this.stop(); return; }
+      v.srcObject = this.stream; await v.play();
+    } catch (e) { toast('無法開啟相機。請允許相機權限,並用 https 網址開啟'); closePage(); return; }
+    this.det = null;
+    if ('BarcodeDetector' in window) { try { this.det = new BarcodeDetector({ formats: ['qr_code'] }); } catch (e) {} }
+    if (!this.det) { try { await needJsQR(); } catch (e) { toast(e.message); } }
+    this.loop();
+  },
+  loop() {
+    if (!this.on) return;
+    const v = $('#sc-video'), cv = $('#sc-canvas');
+    const next = () => setTimeout(() => requestAnimationFrame(() => this.loop()), 120);
+    if (v.readyState < 2) return next();
+    const job = this.det ? this.det.detect(v).then(r => r[0] && r[0].rawValue) : Promise.resolve(this.decodeFrame(v, cv));
+    job.then(txt => { if (txt) this.handle(txt); else next(); }).catch(() => next());
+  },
+  decodeFrame(v, cv) {
+    if (!window.jsQR || !v.videoWidth) return null;
+    const s = Math.min(1, 640 / v.videoWidth);
+    cv.width = Math.round(v.videoWidth * s); cv.height = Math.round(v.videoHeight * s);
+    const c = cv.getContext('2d', { willReadFrequently: true });
+    c.drawImage(v, 0, 0, cv.width, cv.height);
+    const img = c.getImageData(0, 0, cv.width, cv.height);
+    const r = jsQR(img.data, img.width, img.height, { inversionAttempts: 'dontInvert' });
+    return r && r.data;
+  },
+  handle(text) {
+    const q = parseQR(text);
+    if (!q) { toast('不支援的二維碼'); setTimeout(() => this.loop(), 1500); return; }
+    if (navigator.vibrate) navigator.vibrate(40);
+    this.stop(); Tr.fromQR(q);
+  },
+  stop() {
+    this.on = false;
+    if (this.stream) { this.stream.getTracks().forEach(t => t.stop()); this.stream = null; }
+    const v = $('#sc-video'); if (v) v.srcObject = null;
+  },
+};
+
+function bindV4() {
+  $('#pts-go').onclick = () => Pay.open(true);
+  $('#pp-sw').onclick = () => Pay.toggle();
+  $('#pn-unlock').onclick = () => Pay.lock('輸入支付密碼後,付款碼不再受小額免密限額影響');
+  $('#tr-recent-list').addEventListener('click', e => { const b = e.target.closest('button[data-p]'); if (b) Tr.pick(b.dataset.p); });
+  $('#th-list').addEventListener('click', e => { const b = e.target.closest('button[data-k]'); if (b) { applyTheme(b.dataset.k); toast('已切換為「' + THEMES[theme].name + '」'); } });
+  $('#sc-mine').onclick = () => { Scan.stop(); show('pg-recv'); Recv.a = 0; Recv.n = ''; Recv.render(); };
+  $('#rv-set').onclick = () => Recv.openSet();
+  $('#rv-ok').onclick = () => Recv.apply();
+  $('#rv-clear').onclick = () => Recv.clear();
+  $('#rv-copy').onclick = () => Recv.copy();
+  $('#rv-a').addEventListener('input', e => { let v = e.target.value.replace(/[^\d.]/g, ''); const p = v.split('.'); if (p.length > 2) v = p[0] + '.' + p.slice(1).join(''); const q = v.split('.'); if (q[1] && q[1].length > 2) v = q[0] + '.' + q[1].slice(0, 2); e.target.value = v; });
+  $('#me-nopin').onclick = async () => {
+    try {
+      if (state.nopin) { await api('nopin.disable'); state.nopin = false; toast('已關閉小額免密支付'); }
+      else {
+        const h = await askPin('輸入支付密碼以開啟小額免密');
+        if (!h) return;
+        await api('nopin.enable', { pin: h }); state.nopin = true; toast('已開啟小額免密支付(單筆不大於 HK$200)');
+      }
+      updateNopinRow();
+    } catch (e) { toast(e.message); if (e.code === 'AUTH') logout(); }
+  };
+}
 
 /* ═══════════════ 置頂公告 / 維護暫停 ═══════════════ */
 const Notice = {
@@ -1629,13 +1996,16 @@ function bind() {
   $('#nm-cancel').onclick = () => closePage();
 
   const toTab = id => { lastTab = id; show(id); if (id === 'bills') renderBills(); refresh(); };
-  $('#q-pay').onclick = $('#g-pay').onclick = $('#t-pay').onclick = () => Pay.open();
-  $('#q-topup').onclick = $('#g-topup').onclick = $('#bn-topup').onclick = () => Topup.open();
+  $('#q-scan').onclick = () => Scan.open();
+  $('#q-pay').onclick = $('#t-pay').onclick = () => Pay.open();
+  $('#q-recv').onclick = () => Recv.open();
   $('#q-transfer').onclick = $('#g-transfer').onclick = () => Tr.open();
-  $('#q-points').onclick = $('#g-points').onclick = $('#t-pts').onclick = $('#bn-pts').onclick = $('#me-pts-card').onclick = () => Pts.open();
+  $('#btn-topup').onclick = $('#g-topup').onclick = $('#bn-topup').onclick = () => Topup.open();
+  $('#g-points').onclick = $('#t-pts').onclick = $('#bn-pts').onclick = $('#me-pts-card').onclick = () => Pts.open();
   $('#g-list').onclick = $('#sec-all').onclick = () => toTab('bills');
   $('#g-pin').onclick = $('#me-pin').onclick = () => PinChg.open();
   $('#g-name').onclick = $('#me-name-edit').onclick = () => openNamePage(true);
+  $('#g-theme').onclick = $('#me-theme').onclick = () => openPage('pg-theme');
   $('#g-me').onclick = $('#who').onclick = $('#hd-me').onclick = () => toTab('me');
   document.querySelectorAll('#tabbar [data-tab]').forEach(b => { b.onclick = () => toTab(b.dataset.tab); });
   $('#me-logout').onclick = logout;
@@ -1650,12 +2020,7 @@ function bind() {
 
   // 積分
   $('#pts-card').onclick = () => Pts.open();
-  $('#pts-back').onclick = () => Pts.back();
-  $('#pts-redeem').onclick = () => Pts.start();
-  $('#pts-next').onclick = () => Pts.next();
-  $('#pts-amt').addEventListener('keydown', e => { if (e.key === 'Enter') Pts.next(); });
-  $('#pts-chips').addEventListener('click', e => { const b = e.target.closest('button[data-v]'); if (b) $('#pts-amt').value = b.dataset.v; });
-  $('#pts-bio').onclick = () => Pts.tryBio();
+  $('#pts-back').onclick = () => closePage();
 
   // 生物辨識
   document.querySelectorAll('.bio-ico').forEach(el => { el.innerHTML = FACE_SVG; });
@@ -1686,7 +2051,6 @@ function bind() {
   });
   document.addEventListener('visibilitychange', () => { if (!document.hidden && state.token && TABS.includes(current)) refresh(); });
 
-  if (CONFIG.COVER_IMAGE) $('#cover').querySelector('svg').outerHTML = `<img alt="" src="${esc(CONFIG.COVER_IMAGE)}">`;
   if (DEMO) {
     $('#demo').hidden = false;
     $('#demo-topup').onclick = () => demo.shop('topup', 10000);
@@ -1701,13 +2065,13 @@ async function bootContinue() {
     state.needPin = !!r.needPin;
     if (r.needName) { state.name = ''; openNamePage(false); }
     else if (r.needPin) goPinSetup();
-    else { show('home'); startAuto(); applyMe(r); }
+    else { show('home'); startAuto(); applyMe(r); runPendingQR(); }
   } catch (e) {
     if (e.code === 'AUTH') { state.token = ''; ls.del('epay.token'); show('auth'); } else { toast(e.message); show('auth'); }
   }
 }
 async function boot() {
-  bind(); setAuthMode('login'); renderBalance(); renderPts(); initBanner();
+  bind(); bindV4(); applyTheme(theme); parseHash(); setAuthMode('login'); renderBalance(); renderPts(); initBanner();
   Notice.set(Notice.fallback()); Notice.load(); setInterval(() => Notice.load(), 60000);
   await Bio.detect(); updateBioRow();
   if (!state.token) { show('auth'); return; }
